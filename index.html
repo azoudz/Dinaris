@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#4f46e5" />
-  <title>مالي | إدارة المعاملات المالية الشخصية</title>
+  <title>مالي | نظام الحسابات والتقييم المالي الذكي</title>
   <link rel="manifest" href="manifest.json" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,11 +13,7 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <script>
     tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: { sans: ['Cairo', 'sans-serif'] }
-        }
-      }
+      theme: { extend: { fontFamily: { sans: ['Cairo', 'sans-serif'] } } }
     }
   </script>
   <style>
@@ -33,48 +29,41 @@
 
   <!-- Desktop Sidebar -->
   <aside class="hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 lg:right-0 bg-white border-l border-slate-200 z-30">
-    <div class="p-6 flex items-center gap-3 border-b border-slate-100">
+    <div class="p-5 flex items-center gap-3 border-b border-slate-100">
       <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-md shadow-indigo-200">
         <i data-lucide="wallet" class="w-5 h-5"></i>
       </div>
       <div>
         <h1 class="text-xl font-extrabold text-slate-900 leading-tight">مالي</h1>
-        <p class="text-[11px] text-slate-500">محرك FIFO متعدد العملات</p>
+        <p id="license-badge" class="text-[11px] font-bold text-emerald-600">محرك تقييم FIFO + ديون</p>
       </div>
     </div>
 
     <nav class="flex-1 p-3 space-y-1">
       <button onclick="switchTab('dashboard')" id="desk-nav-dashboard" class="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm text-slate-600 hover:bg-slate-50 transition nav-active">
-        <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
-        <span>الرئيسية</span>
+        <i data-lucide="layout-dashboard" class="w-4 h-4"></i><span>الرئيسية</span>
       </button>
       <button onclick="switchTab('transactions')" id="desk-nav-transactions" class="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm text-slate-600 hover:bg-slate-50 transition">
-        <i data-lucide="arrow-left-right" class="w-4 h-4"></i>
-        <span>المعاملات</span>
+        <i data-lucide="arrow-left-right" class="w-4 h-4"></i><span>المعاملات</span>
       </button>
       <button onclick="switchTab('people')" id="desk-nav-people" class="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm text-slate-600 hover:bg-slate-50 transition">
-        <i data-lucide="users" class="w-4 h-4"></i>
-        <span>الأشخاص والديون</span>
+        <i data-lucide="users" class="w-4 h-4"></i><span>الأشخاص والديون</span>
       </button>
       <button onclick="switchTab('reminders')" id="desk-nav-reminders" class="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm text-slate-600 hover:bg-slate-50 transition">
-        <i data-lucide="bell-ring" class="w-4 h-4"></i>
-        <span>التذكيرات</span>
+        <i data-lucide="bell-ring" class="w-4 h-4"></i><span>التذكيرات</span>
         <span id="sidebar-rem-badge" class="mr-auto bg-amber-100 text-amber-800 text-[11px] font-extrabold px-2 py-0.5 rounded-full">0</span>
       </button>
       <button onclick="switchTab('accounts')" id="desk-nav-accounts" class="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm text-slate-600 hover:bg-slate-50 transition">
-        <i data-lucide="layers" class="w-4 h-4"></i>
-        <span>الحسابات والربط</span>
+        <i data-lucide="layers" class="w-4 h-4"></i><span>الحسابات والربط</span>
       </button>
     </nav>
 
     <div class="p-4 border-t border-slate-100 space-y-2">
       <button onclick="syncFromSheet()" class="w-full py-2.5 px-3 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 rounded-xl font-bold text-xs flex items-center justify-center gap-2 transition">
-        <i data-lucide="refresh-cw" class="w-4 h-4"></i>
-        <span>مزامنة مع Google Sheets</span>
+        <i data-lucide="refresh-cw" class="w-4 h-4"></i><span>مزامنة مع Google Sheets</span>
       </button>
       <button onclick="openModal()" class="w-full py-3 px-4 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold shadow-md shadow-indigo-200 flex items-center justify-center gap-2 transition active:scale-95">
-        <i data-lucide="plus-circle" class="w-5 h-5"></i>
-        <span>معاملة جديدة</span>
+        <i data-lucide="plus-circle" class="w-5 h-5"></i><span>معاملة جديدة</span>
       </button>
     </div>
   </aside>
@@ -88,18 +77,16 @@
         </div>
         <div>
           <h2 id="page-title" class="text-lg sm:text-xl font-extrabold text-slate-900">الرئيسية</h2>
-          <p id="sync-status-sub" class="text-[11px] text-slate-500">جاهز للمزامنة مع Google Sheets</p>
+          <p id="sync-status-sub" class="text-[11px] text-slate-500">اضغط على أي رصيد لعرض معاملاته أو إضافة رصيد افتتاحي</p>
         </div>
       </div>
 
       <div class="flex items-center gap-2">
         <button onclick="syncFromSheet()" class="flex items-center gap-1.5 px-3 py-2 text-xs font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-lg transition active:scale-95">
-          <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span>مزامنة</span>
+          <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i><span>مزامنة</span>
         </button>
         <button onclick="openModal()" class="flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg shadow-sm transition active:scale-95">
-          <i data-lucide="plus" class="w-4 h-4"></i>
-          <span>معاملة جديدة</span>
+          <i data-lucide="plus" class="w-4 h-4"></i><span>معاملة جديدة</span>
         </button>
       </div>
     </header>
@@ -158,9 +145,9 @@
             <div class="flex items-center justify-between">
               <h3 class="text-base font-extrabold text-slate-800 flex items-center gap-2">
                 <i data-lucide="trending-up" class="w-5 h-5 text-indigo-600"></i>
-                فروق التحويل وتكلفة أليكسبراس (DA → EUR → USD)
+                فروق التحويل والتقييم بأثر رجعي (FIFO + الديون)
               </h3>
-              <span class="text-[11px] font-bold bg-indigo-50 text-indigo-700 px-2.5 py-1 rounded-full">تتبع متسلسل FIFO</span>
+              <span class="text-[11px] font-bold bg-indigo-50 text-indigo-700 px-2.5 py-1 rounded-full">سلسلة التحويل DA</span>
             </div>
 
             <div class="grid grid-cols-2 gap-3">
@@ -169,7 +156,7 @@
                 <div id="dash-fx-gain" class="text-xl font-black mt-1 tabular-nums text-slate-900">0.00 <span class="text-xs font-bold">DA</span></div>
               </div>
               <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
-                <div class="text-xs text-slate-500 font-bold">تكلفة منتجات AliExpress بالدينار</div>
+                <div class="text-xs text-slate-500 font-bold">تكلفة المنتجات / التجارة بالدينار</div>
                 <div id="dash-trade-cost" class="text-xl font-black mt-1 tabular-nums text-indigo-700">0.00 <span class="text-xs font-bold">DA</span></div>
               </div>
             </div>
@@ -179,12 +166,11 @@
 
           <div class="lg:col-span-5 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
             <div>
-              <h3 class="text-base font-extrabold text-slate-800 mb-3">أرصدة الحسابات وتكلفتها التاريخية</h3>
+              <h3 class="text-base font-extrabold text-slate-800 mb-3">أرصدة الحسابات (اضغط على أي رصيد)</h3>
               <div id="dash-accounts-mini" class="grid grid-cols-2 gap-2.5 max-h-64 overflow-y-auto"></div>
             </div>
             <button onclick="openModal()" class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-sm flex items-center justify-center gap-2 transition active:scale-95">
-              <i data-lucide="plus-circle" class="w-4 h-4"></i>
-              <span>إضافة معاملة جديدة</span>
+              <i data-lucide="plus-circle" class="w-4 h-4"></i><span>إضافة معاملة جديدة</span>
             </button>
           </div>
         </div>
@@ -205,7 +191,7 @@
             <option value="أمانة">أمانة</option>
             <option value="مصروف">مصروف</option>
             <option value="دخل">دخل</option>
-            <option value="شراء عملة-أليكسبراس">شراء عملة-أليكسبراس</option>
+            <option value="شراء عملة-تجارة">شراء عملة-تجارة</option>
             <option value="تسوية">تسوية</option>
           </select>
         </div>
@@ -218,7 +204,7 @@
               <thead class="bg-slate-50 text-slate-600 font-bold border-b border-slate-200">
                 <tr>
                   <th class="py-3 px-4">التاريخ</th>
-                  <th class="py-3 px-4">النوع</th>
+                  <th class="py-3 px-4">النوع / الحالة</th>
                   <th class="py-3 px-4">البيان / الشخص</th>
                   <th class="py-3 px-4">المرسل</th>
                   <th class="py-3 px-4">المستلم</th>
@@ -245,7 +231,7 @@
             إضافة / تحديث بيانات شخص (للتذكيرات بالبريد الإلكتروني)
           </h3>
           <form onsubmit="savePersonContact(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3">
-            <input type="text" id="p-name" list="people-datalist" required placeholder="اسم الشخص" class="px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl">
+            <input type="text" id="p-name" list="people-datalist" required placeholder="اسم الشخص أو الجهة" class="px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl">
             <input type="email" id="p-email" placeholder="البريد الإلكتروني" class="px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl">
             <input type="text" id="p-phone" placeholder="رقم الهاتف" class="px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl">
             <button type="submit" class="py-2 px-4 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-sm transition">حفظ الشخص</button>
@@ -260,7 +246,7 @@
         <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <h3 class="text-base font-extrabold text-slate-900">جدول التذكيرات ومواعيد السداد</h3>
-            <p class="text-xs text-slate-500">يتم الإرسال تلقائياً يومياً عبر Apps Script عند وصول تاريخ الاستحقاق وحسب مدة التكرار.</p>
+            <p class="text-xs text-slate-500">يتم إرسال التنبيهات تلقائياً يومياً عبر Apps Script عند وصول تاريخ الاستحقاق وحسب مدة التكرار.</p>
           </div>
           <span id="rem-active-count" class="text-xs font-extrabold bg-amber-50 text-amber-700 px-3 py-1 rounded-full self-start sm:self-auto">0 نشط</span>
         </div>
@@ -268,22 +254,35 @@
         <div id="reminders-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
       </section>
 
-      <!-- TAB 5: ACCOUNTS & SYNC -->
+      <!-- TAB 5: ACCOUNTS, MULTI-USER SHEET & LICENSE -->
       <section id="tab-accounts" class="hidden fade-in space-y-6">
-        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
           <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
-            <i data-lucide="link" class="w-5 h-5 text-indigo-600"></i>
-            ربط Google Apps Script Web App
+            <i data-lucide="shield-check" class="w-5 h-5 text-indigo-600"></i>
+            قاعدة بيانات المستخدم (Google Sheets الخاص بك) وترخيص التفعيل
           </h3>
-          <div class="flex flex-col sm:flex-row gap-2">
-            <input type="url" id="webapp-url-input" dir="ltr" class="flex-1 px-3 py-2 text-xs font-mono bg-slate-50 border border-slate-200 rounded-xl">
-            <button onclick="saveWebAppUrl()" class="px-4 py-2 bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold rounded-xl transition">حفظ الرابط</button>
-            <button onclick="syncFromSheet()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl transition">سحب من الشيت</button>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">البريد الإلكتروني للمستخدم (للترخيص)</label>
+              <input type="email" id="user-license-email" dir="ltr" placeholder="user@example.com" class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">رابط Web App الخاص بشيت ترخيص المطور (اختياري)</label>
+              <input type="url" id="license-webapp-input" dir="ltr" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3 py-2 text-xs font-mono bg-slate-50 border border-slate-200 rounded-xl">
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">رابط Google Apps Script الخاص بقاعدة بيانات المستخدم</label>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input type="url" id="webapp-url-input" dir="ltr" class="flex-1 px-3 py-2 text-xs font-mono bg-slate-50 border border-slate-200 rounded-xl">
+              <button onclick="saveWebAppUrl()" class="px-4 py-2 bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold rounded-xl transition">حفظ الإعدادات</button>
+              <button onclick="verifyAndSync()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl transition">تحقق ومزامنة</button>
+            </div>
           </div>
           <div class="flex flex-wrap gap-2 pt-1">
             <button onclick="exportCSV()" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-lg">تصدير CSV</button>
             <button onclick="exportJSON()" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-lg">نسخة احتياطية JSON</button>
-            <button onclick="clearLocalData()" class="px-3 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold rounded-lg mr-auto">تفريغ الكاش المحلي</button>
+            <button onclick="clearLocalData()" class="px-3 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold rounded-lg mr-auto">تفريغ الكاش وإعادة السحب</button>
           </div>
         </div>
 
@@ -293,12 +292,12 @@
             إضافة حساب جديد
           </h3>
           <form onsubmit="addAccount(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3">
-            <input type="text" id="acc-name" required placeholder="اسم الحساب" class="sm:col-span-2 px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl">
+            <input type="text" id="acc-name" required placeholder="اسم الحساب (مثلاً: محفظة، صندوق، مخزون)" class="sm:col-span-2 px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl">
             <select id="acc-cat" class="px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl">
               <option value="wallet">محفظة / حساب جاري (wallet)</option>
               <option value="cash">صندوق نقدي (cash)</option>
               <option value="debt">ديون / أمانات (debt)</option>
-              <option value="trade">تجارة / أليكسبراس (trade)</option>
+              <option value="trade">تجارة / منتجات (trade)</option>
               <option value="asset">أصول (asset)</option>
               <option value="expense">مصاريف (expense)</option>
               <option value="income">دخل (income)</option>
@@ -315,7 +314,7 @@
         </div>
 
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-          <div class="p-4 border-b border-slate-100 font-extrabold text-slate-800">أرصدة جميع الحسابات وتكلفتها التاريخية بالدينار</div>
+          <div class="p-4 border-b border-slate-100 font-extrabold text-slate-800">أرصدة جميع الحسابات (اضغط على أي صف لعرض معاملاته وإضافة رصيد/معاملة)</div>
           <div class="overflow-x-auto">
             <table class="w-full text-sm text-right">
               <thead class="bg-slate-50 text-slate-600 font-bold border-b border-slate-200">
@@ -338,23 +337,19 @@
   <!-- Mobile Bottom Nav -->
   <nav class="lg:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 z-30 flex items-center justify-around py-1.5 px-1 shadow-[0_-4px_12px_rgba(0,0,0,0.05)]">
     <button onclick="switchTab('dashboard')" id="mob-nav-dashboard" class="flex flex-col items-center gap-0.5 p-2 text-slate-500 mob-nav-active">
-      <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
-      <span class="text-[10px] font-bold">الرئيسية</span>
+      <i data-lucide="layout-dashboard" class="w-5 h-5"></i><span class="text-[10px] font-bold">الرئيسية</span>
     </button>
     <button onclick="switchTab('transactions')" id="mob-nav-transactions" class="flex flex-col items-center gap-0.5 p-2 text-slate-500">
-      <i data-lucide="arrow-left-right" class="w-5 h-5"></i>
-      <span class="text-[10px] font-bold">المعاملات</span>
+      <i data-lucide="arrow-left-right" class="w-5 h-5"></i><span class="text-[10px] font-bold">المعاملات</span>
     </button>
     <button onclick="openModal()" class="w-12 h-12 -mt-6 rounded-full bg-indigo-600 text-white shadow-lg shadow-indigo-300 flex items-center justify-center active:scale-95 transition">
       <i data-lucide="plus" class="w-6 h-6"></i>
     </button>
     <button onclick="switchTab('people')" id="mob-nav-people" class="flex flex-col items-center gap-0.5 p-2 text-slate-500">
-      <i data-lucide="users" class="w-5 h-5"></i>
-      <span class="text-[10px] font-bold">الأشخاص</span>
+      <i data-lucide="users" class="w-5 h-5"></i><span class="text-[10px] font-bold">الأشخاص</span>
     </button>
     <button onclick="switchTab('reminders')" id="mob-nav-reminders" class="flex flex-col items-center gap-0.5 p-2 text-slate-500">
-      <i data-lucide="bell-ring" class="w-5 h-5"></i>
-      <span class="text-[10px] font-bold">التذكيرات</span>
+      <i data-lucide="bell-ring" class="w-5 h-5"></i><span class="text-[10px] font-bold">التذكيرات</span>
     </button>
   </nav>
 
@@ -368,7 +363,7 @@
         </button>
       </div>
 
-      <form id="tx-form" onsubmit="saveTransaction(event)" class="p-5 space-y-4">
+      <form id="tx-form" onsubmit="handleTransactionSubmit(event)" class="p-5 space-y-4">
         <input type="hidden" id="tx-edit-id" value="" />
         <div class="grid grid-cols-2 gap-3">
           <div>
@@ -384,16 +379,16 @@
               <option value="أمانة">أمانة</option>
               <option value="مصروف">مصروف</option>
               <option value="دخل">دخل</option>
-              <option value="شراء عملة-أليكسبراس">شراء عملة-أليكسبراس</option>
+              <option value="شراء عملة-تجارة">شراء عملة-تجارة</option>
               <option value="تسوية">تسوية</option>
             </select>
           </div>
         </div>
 
         <div class="p-3.5 rounded-xl bg-rose-50/60 border border-rose-100 space-y-2">
-          <div class="text-xs font-extrabold text-rose-700">المرسل (من حساب)</div>
+          <div class="text-xs font-extrabold text-rose-700">المرسل (من حساب — اتركه فارغاً عند الشراء بالدين/الأجل)</div>
           <div class="grid grid-cols-12 gap-2">
-            <input type="number" step="0.01" id="tx-sent-amt" oninput="syncRecvIfSameCur()" required placeholder="المبلغ" class="col-span-5 px-3 py-2 text-sm bg-white border border-rose-200 rounded-lg tabular-nums">
+            <input type="number" step="0.01" id="tx-sent-amt" oninput="syncRecvIfSameCur()" placeholder="المبلغ" class="col-span-5 px-3 py-2 text-sm bg-white border border-rose-200 rounded-lg tabular-nums">
             <select id="tx-sent-cur" onchange="syncRecvIfSameCur()" class="col-span-3 px-2 py-2 text-sm bg-white border border-rose-200 rounded-lg">
               <option value="DA">DA</option>
               <option value="EUR">EUR</option>
@@ -406,7 +401,7 @@
         <div class="p-3.5 rounded-xl bg-emerald-50/60 border border-emerald-100 space-y-2">
           <div class="text-xs font-extrabold text-emerald-700">المستلم (إلى حساب)</div>
           <div class="grid grid-cols-12 gap-2">
-            <input type="number" step="0.01" id="tx-rec-amt" required placeholder="الكمية" class="col-span-5 px-3 py-2 text-sm bg-white border border-emerald-200 rounded-lg tabular-nums">
+            <input type="number" step="0.01" id="tx-rec-amt" placeholder="الكمية" class="col-span-5 px-3 py-2 text-sm bg-white border border-emerald-200 rounded-lg tabular-nums">
             <select id="tx-rec-cur" class="col-span-3 px-2 py-2 text-sm bg-white border border-emerald-200 rounded-lg">
               <option value="DA">DA</option>
               <option value="EUR">EUR</option>
@@ -424,7 +419,13 @@
 
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">البيان / الوصف</label>
-          <input type="text" id="tx-desc" required placeholder="مثال: تحويل، طلب أليكسبراس، سلفية..." class="w-full px-3 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl">
+          <input type="text" id="tx-desc" required placeholder="مثال: شراء بالدين، سداد دين بالدينار، تحويل، منتجات..." class="w-full px-3 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl">
+        </div>
+
+        <div id="smart-clarify-box" class="hidden p-3.5 rounded-xl bg-sky-50 border border-sky-200 space-y-2">
+          <div class="text-xs font-extrabold text-sky-900">توضيح ذكي للتصنيف:</div>
+          <p id="smart-clarify-question" class="text-xs text-sky-800"></p>
+          <div id="smart-clarify-options" class="flex flex-wrap gap-2"></div>
         </div>
 
         <div class="p-3.5 rounded-xl bg-amber-50/80 border border-amber-200 space-y-2.5">
@@ -449,15 +450,37 @@
     </div>
   </div>
 
-  <!-- LIQUIDITY BREAKDOWN MODAL -->
+  <!-- ACCOUNT / LIQUIDITY BREAKDOWN & OPENING BALANCE MODAL -->
   <div id="liquidity-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl p-5 space-y-4 fade-in">
+    <div class="bg-white w-full max-w-xl rounded-2xl shadow-2xl p-5 space-y-4 max-h-[90vh] overflow-y-auto fade-in">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-        <h3 id="liq-modal-title" class="text-base font-extrabold text-slate-900">تفاصيل السيولة</h3>
-        <button onclick="closeLiquidityModal()" class="w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+        <div>
+          <h3 id="liq-modal-title" class="text-base font-extrabold text-slate-900">تفاصيل الرصيد والمعاملات</h3>
+          <p id="liq-modal-sub" class="text-[11px] text-slate-500"></p>
+        </div>
+        <button onclick="closeLiquidityModal()" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
-      <div id="liq-modal-list" class="space-y-2 max-h-72 overflow-y-auto text-sm"></div>
-      <div id="liq-modal-total" class="pt-3 border-t border-slate-100 flex items-center justify-between font-black text-slate-900 tabular-nums"></div>
+
+      <div id="liq-modal-list" class="space-y-2 max-h-64 overflow-y-auto text-xs"></div>
+
+      <div id="liq-modal-total" class="pt-3 border-t border-slate-100 flex items-center justify-between font-black text-slate-900 tabular-nums text-sm"></div>
+
+      <div id="quick-fix-panel" class="hidden p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-200 space-y-2.5">
+        <div class="text-xs font-extrabold text-indigo-900">إضافة رصيد افتتاحي أو معاملة ناقصة لهذا الحساب</div>
+        <form onsubmit="saveQuickOpeningOrMissingTx(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <input type="hidden" id="qf-acc" />
+          <input type="hidden" id="qf-cur" />
+          <select id="qf-mode" class="px-2.5 py-2 text-xs bg-white border border-indigo-200 rounded-lg font-bold">
+            <option value="IN">إضافة رصيد / دخول (+)</option>
+            <option value="OUT">خصم رصيد / خروج (-)</option>
+          </select>
+          <input type="number" step="0.01" id="qf-amt" required placeholder="المبلغ" class="px-2.5 py-2 text-xs bg-white border border-indigo-200 rounded-lg tabular-nums">
+          <input type="number" step="0.01" id="qf-cost-da" placeholder="التكلفة بـ DA (اختياري)" class="px-2.5 py-2 text-xs bg-white border border-indigo-200 rounded-lg tabular-nums">
+          <input type="date" id="qf-date" required class="px-2.5 py-2 text-xs bg-white border border-indigo-200 rounded-lg">
+          <input type="text" id="qf-desc" required value="رصيد افتتاحي" placeholder="البيان" class="sm:col-span-2 px-2.5 py-2 text-xs bg-white border border-indigo-200 rounded-lg">
+          <button type="submit" class="sm:col-span-3 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-lg transition">حفظ وترحيل على الرصيد</button>
+        </form>
+      </div>
     </div>
   </div>
 
@@ -496,24 +519,27 @@
   <script>
     const DEFAULT_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbxLayOjhp9qQyelqRjacSpT1f-21UUpQMUDazAxV7OYjOX3CLZzeks9jqsO9Yn8CaR6/exec";
     const STORAGE_KEYS = {
-      TX: "mali_v2_tx",
-      ACC: "mali_v2_acc",
-      PEOPLE: "mali_v2_people",
-      REM: "mali_v2_rem",
-      URL: "mali_v2_url"
+      TX: "mali_v4_tx",
+      ACC: "mali_v4_acc",
+      PEOPLE: "mali_v4_people",
+      REM: "mali_v4_rem",
+      URL: "mali_v4_url",
+      LIC_EMAIL: "mali_v4_lic_email",
+      LIC_URL: "mali_v4_lic_url",
+      LIC_VALID: "mali_v4_lic_valid"
     };
 
     const DEFAULT_ACCOUNTS = [
-      { Name: "BridiMob fms", Category: "wallet", DefaultCur: "DA" },
-      { Name: "صندوق fms", Category: "cash", DefaultCur: "DA" },
-      { Name: "محمولات fms", Category: "wallet", DefaultCur: "DA" },
-      { Name: "DGPC", Category: "income", DefaultCur: "DA" },
-      { Name: "wise ammar", Category: "wallet", DefaultCur: "EUR" },
-      { Name: "منتجات AliExpress", Category: "trade", DefaultCur: "USD" },
+      { Name: "المحفظة الرئيسية", Category: "wallet", DefaultCur: "DA" },
+      { Name: "الصندوق النقدي", Category: "cash", DefaultCur: "DA" },
+      { Name: "محفظة اليورو", Category: "wallet", DefaultCur: "EUR" },
+      { Name: "محفظة الدولار", Category: "wallet", DefaultCur: "USD" },
+      { Name: "المنتجات / التجارة", Category: "trade", DefaultCur: "USD" },
       { Name: "إقراض", Category: "debt", DefaultCur: "DA" },
-      { Name: "إقتراض", Category: "debt", DefaultCur: "DA" },
+      { Name: "اقتراض", Category: "debt", DefaultCur: "DA" },
       { Name: "أمانات", Category: "debt", DefaultCur: "DA" },
-      { Name: "saxo", Category: "asset", DefaultCur: "DA" }
+      { Name: "مصاريف", Category: "expense", DefaultCur: "DA" },
+      { Name: "دخل", Category: "income", DefaultCur: "DA" }
     ];
 
     let state = {
@@ -521,10 +547,14 @@
       accounts: [...DEFAULT_ACCOUNTS],
       peopleContacts: [],
       reminders: [],
-      webAppUrl: DEFAULT_WEBAPP_URL
+      webAppUrl: DEFAULT_WEBAPP_URL,
+      licenseEmail: "",
+      licenseWebAppUrl: "",
+      licenseValid: true
     };
 
     let lastEngineResult = null;
+    let pendingClarificationTx = null;
 
     function formatDateClean(val) {
       if (!val) return "";
@@ -539,14 +569,41 @@
       if ("serviceWorker" in navigator) {
         navigator.serviceWorker.register("sw.js").catch(() => {});
       }
-      state.webAppUrl = localStorage.getItem(STORAGE_KEYS.URL) || DEFAULT_WEBAPP_URL;
+      state.webAppUrl = localStorage.getItem(STORAGE_KEYS.URL) || localStorage.getItem("mali_v3_url") || DEFAULT_WEBAPP_URL;
+      state.licenseEmail = localStorage.getItem(STORAGE_KEYS.LIC_EMAIL) || localStorage.getItem("mali_v3_lic_email") || "";
+      state.licenseWebAppUrl = localStorage.getItem(STORAGE_KEYS.LIC_URL) || localStorage.getItem("mali_v3_lic_url") || "";
+      state.licenseValid = (localStorage.getItem(STORAGE_KEYS.LIC_VALID) ?? localStorage.getItem("mali_v3_lic_valid") ?? "true") !== "false";
+
       document.getElementById("webapp-url-input").value = state.webAppUrl;
-      state.accounts = JSON.parse(localStorage.getItem(STORAGE_KEYS.ACC) || "null") || [...DEFAULT_ACCOUNTS];
-      state.transactions = JSON.parse(localStorage.getItem(STORAGE_KEYS.TX) || "[]");
-      state.peopleContacts = JSON.parse(localStorage.getItem(STORAGE_KEYS.PEOPLE) || "[]");
-      state.reminders = JSON.parse(localStorage.getItem(STORAGE_KEYS.REM) || "[]");
+      document.getElementById("user-license-email").value = state.licenseEmail;
+      document.getElementById("license-webapp-input").value = state.licenseWebAppUrl;
+      updateLicenseBadge();
+
+      const savedAcc = JSON.parse(localStorage.getItem(STORAGE_KEYS.ACC) || localStorage.getItem("mali_v3_acc") || localStorage.getItem("mali_v2_acc") || "null");
+      const savedTx = JSON.parse(localStorage.getItem(STORAGE_KEYS.TX) || localStorage.getItem("mali_v3_tx") || localStorage.getItem("mali_v2_tx") || "[]");
+      const savedPeople = JSON.parse(localStorage.getItem(STORAGE_KEYS.PEOPLE) || localStorage.getItem("mali_v3_people") || localStorage.getItem("mali_v2_people") || "[]");
+      const savedRem = JSON.parse(localStorage.getItem(STORAGE_KEYS.REM) || localStorage.getItem("mali_v3_rem") || localStorage.getItem("mali_v2_rem") || "[]");
+
+      state.accounts = Array.isArray(savedAcc) && savedAcc.length > 0 ? savedAcc : [...DEFAULT_ACCOUNTS];
+      state.transactions = Array.isArray(savedTx) ? savedTx : [];
+      state.peopleContacts = Array.isArray(savedPeople) ? savedPeople : [];
+      state.reminders = Array.isArray(savedRem) ? savedRem : [];
+
+      persistLocal();
       renderAll();
-      syncFromSheet();
+      verifyAndSync();
+    }
+
+    function updateLicenseBadge() {
+      const badge = document.getElementById("license-badge");
+      if (!badge) return;
+      if (state.licenseValid) {
+        badge.textContent = state.licenseEmail ? `مفعّل: ${state.licenseEmail}` : "محرك تقييم FIFO + ديون";
+        badge.className = "text-[11px] font-bold text-emerald-600 truncate";
+      } else {
+        badge.textContent = "الترخيص غير مفعّل";
+        badge.className = "text-[11px] font-bold text-rose-600";
+      }
     }
 
     function persistLocal() {
@@ -555,6 +612,9 @@
       localStorage.setItem(STORAGE_KEYS.PEOPLE, JSON.stringify(state.peopleContacts));
       localStorage.setItem(STORAGE_KEYS.REM, JSON.stringify(state.reminders));
       localStorage.setItem(STORAGE_KEYS.URL, state.webAppUrl);
+      localStorage.setItem(STORAGE_KEYS.LIC_EMAIL, state.licenseEmail);
+      localStorage.setItem(STORAGE_KEYS.LIC_URL, state.licenseWebAppUrl);
+      localStorage.setItem(STORAGE_KEYS.LIC_VALID, String(state.licenseValid));
     }
 
     function showToast(msg) {
@@ -569,27 +629,51 @@
       return Number(n || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     }
 
-    // محرك FIFO متسلسل عبر العملات (DA -> EUR -> USD -> AliExpress / أي حساب)
-    function runMaliSmartEngine(transactions) {
+    /**
+     * محرك التقييم المالي الجديد الخاص بالتطبيق:
+     * - يجمع بين FIFO عبر العملات والمنتجات/التجارة
+     * - يدعم الشراء بالدين/الأجل بتكلفة مبدئية معلقة ثم إعادة التقييم بأثر رجعي عند السداد بالدينار (DA)
+     */
+    function runMaliValuationEngine(transactions) {
       const balances = {};
-      const fifoWallets = {};
+      const lots = [];
+      const debtQueues = {};
+      const walletQueues = {};
+      const accountTxHistory = {};
       const peopleMap = {};
       const fxAndTradeLog = [];
       let totalFxGainDA = 0;
       let totalTradeCostDA = 0;
+      let lotSeq = 1;
+      let sliceSeq = 1;
 
+      const keyOf = (acc, cur) => `${String(acc).trim()}|${String(cur).trim()}`;
       const addBal = (acc, cur, delta) => {
         if (!acc || !cur) return;
-        const k = `${acc.trim()}|${cur.trim()}`;
+        const k = keyOf(acc, cur);
         balances[k] = (balances[k] || 0) + delta;
       };
-
-      const getWallet = (acc, cur) => {
-        const k = `${acc.trim()}|${cur.trim()}`;
-        if (!fifoWallets[k]) fifoWallets[k] = [];
-        return fifoWallets[k];
+      const getQueue = (mapObj, acc, cur) => {
+        const k = keyOf(acc, cur);
+        if (!mapObj[k]) mapObj[k] = [];
+        return mapObj[k];
       };
-
+      const logAccTx = (acc, cur, delta, txObj, roleLabel, costImpactDA = 0) => {
+        if (!acc || !cur) return;
+        const k = keyOf(acc, cur);
+        if (!accountTxHistory[k]) accountTxHistory[k] = [];
+        accountTxHistory[k].push({
+          id: txObj.ID || txObj.id || "",
+          date: txObj.Date || "",
+          type: txObj.Type || "",
+          desc: txObj.Desc || "",
+          person: txObj.Person || "",
+          role: roleLabel,
+          delta,
+          cur,
+          costImpactDA
+        });
+      };
       const getPerson = (name, cur) => {
         if (!name) return null;
         const pName = name.trim();
@@ -599,139 +683,272 @@
         return peopleMap[pName][c];
       };
 
-      const enrichedTx = transactions.map(tx => {
-        const sentAmt = Number(tx.SentAmt ?? tx.sentAmt) || 0;
-        const recAmt = Number(tx.RecAmt ?? tx.recAmt) || 0;
-        const sentCur = String(tx.SentCur ?? tx.sentCur ?? "DA").trim() || "DA";
-        const recCur = String(tx.RecCur ?? tx.recCur ?? "DA").trim() || "DA";
-        const sentAcc = String(tx.SentAcc ?? tx.sentAcc ?? "").trim();
-        const recAcc = String(tx.RecAcc ?? tx.recAcc ?? "").trim();
-        const person = String(tx.Person ?? tx.person ?? "").trim();
-        const desc = String(tx.Desc ?? tx.desc ?? "").trim();
-        const type = String(tx.Type ?? tx.type ?? "تحويل").trim();
-        const date = formatDateClean(tx.Date ?? tx.date);
+      const isTradeAccountOrDesc = (acc, desc) => {
+        const accMeta = state.accounts.find(a => a.Name === acc);
+        const aLow = String(acc || "").toLowerCase();
+        const dLow = String(desc || "").toLowerCase();
+        return (
+          (accMeta && accMeta.Category === "trade") ||
+          aLow.includes("aliexpress") || aLow.includes("أليكسبراس") ||
+          aLow.includes("منتجات") || aLow.includes("تجارة") ||
+          dLow.includes("aliexpress") || dLow.includes("أليكسبراس")
+        );
+      };
 
-        let costTransferredDA = 0;
-        let fxGainDA = null;
+      const normalized = transactions.map((tx, idx) => ({
+        ...tx,
+        _idx: idx,
+        ID: String(tx.ID || tx.id || `TX-${idx + 1}`),
+        Date: formatDateClean(tx.Date ?? tx.date),
+        Type: String(tx.Type ?? tx.type ?? "تحويل").trim(),
+        Desc: String(tx.Desc ?? tx.desc ?? "").trim(),
+        Person: String(tx.Person ?? tx.person ?? "").trim(),
+        SentAmt: Number(tx.SentAmt ?? tx.sentAmt) || 0,
+        SentCur: String(tx.SentCur ?? tx.sentCur ?? "DA").trim() || "DA",
+        SentAcc: String(tx.SentAcc ?? tx.sentAcc ?? "").trim(),
+        RecAmt: Number(tx.RecAmt ?? tx.recAmt) || 0,
+        RecCur: String(tx.RecCur ?? tx.recCur ?? "DA").trim() || "DA",
+        RecAcc: String(tx.RecAcc ?? tx.recAcc ?? "").trim(),
+        ManualCostDA: Number(tx.CostDA ?? tx.costDA) || 0
+      }));
 
-        if (sentAmt > 0 && sentAcc) {
-          addBal(sentAcc, sentCur, -sentAmt);
-          if (sentCur === "DA") {
-            costTransferredDA = sentAmt;
+      // المرحلة 1: معالجة الحركات وتسجيل الدفعات، الديون، وسداد الديون بالدينار
+      const rowMeta = normalized.map(tx => {
+        const { SentAmt: sAmt, SentCur: sCur, SentAcc: sAcc, RecAmt: rAmt, RecCur: rCur, RecAcc: rAcc, Person: person, Desc: desc, Type: type } = tx;
+        const isCreditPurchase = (sAmt === 0 && rAmt > 0 && rAcc && rCur !== "DA") ||
+          (type === "اقتراض" && rAmt > 0 && rAcc);
+
+        let costOutDA = 0;
+        let consumedLots = [];
+
+        if (sAmt > 0 && sAcc) {
+          addBal(sAcc, sCur, -sAmt);
+          if (sCur === "DA") {
+            costOutDA = sAmt;
           } else {
-            const wallet = getWallet(sentAcc, sentCur);
-            let rem = sentAmt;
-            while (rem > 1e-6 && wallet.length > 0) {
-              const lot = wallet[0];
-              const take = Math.min(lot.remaining, rem);
-              const partCost = lot.amount > 0 ? lot.costDA * (take / lot.amount) : 0;
-              costTransferredDA += partCost;
-              lot.costDA -= partCost;
-              lot.amount -= take;
-              lot.remaining -= take;
-              rem -= take;
-              if (lot.remaining <= 1e-6) wallet.shift();
+            const wq = getQueue(walletQueues, sAcc, sCur);
+            let need = sAmt;
+            while (need > 1e-6 && wq.length > 0) {
+              const lot = wq[0];
+              const take = Math.min(lot.remainingQty, need);
+              const partCost = lot.totalCostDA !== null && lot.initialQty > 0 ? lot.totalCostDA * (take / lot.initialQty) : 0;
+              costOutDA += partCost;
+              if (lot.totalCostDA !== null) lot.totalCostDA -= partCost;
+              lot.remainingQty -= take;
+              lot.initialQty = Math.max(lot.remainingQty, 1e-6);
+              need -= take;
+              consumedLots.push({ lot, qty: take, partCost });
+              if (lot.remainingQty <= 1e-6) wq.shift();
             }
+            if (costOutDA === 0 && tx.ManualCostDA > 0) costOutDA = tx.ManualCostDA;
           }
+          logAccTx(sAcc, sCur, -sAmt, tx, "خارج / مرسل", -costOutDA);
 
-          const pSent = getPerson(person, sentCur);
+          const pSent = getPerson(person, sCur);
           if (pSent) {
-            if (sentAcc === "إقراض") pSent.lent -= sentAmt;
-            if (sentAcc === "إقتراض" || sentAcc === "اقتراض") pSent.borrowed -= sentAmt;
-            if (sentAcc === "أمانات") pSent.trust -= sentAmt;
+            if (sAcc === "إقراض") pSent.lent -= sAmt;
+            if (sAcc === "إقتراض" || sAcc === "اقتراض") pSent.borrowed -= sAmt;
+            if (sAcc === "أمانات") pSent.trust -= sAmt;
           }
         }
 
-        let newLotCostDA = 0;
-        if (recAmt > 0 && recAcc) {
-          addBal(recAcc, recCur, recAmt);
-          const wallet = getWallet(recAcc, recCur);
+        // سداد دين بالدينار إذا كان المرسل DA والمستلم عملة/صنف له دين قائم
+        let settledDebtCostDA = 0;
+        if (sCur === "DA" && sAmt > 0 && rAmt > 0 && rCur !== "DA") {
+          const dq = getQueue(debtQueues, rAcc || "عام", rCur);
+          if (dq.length > 0) {
+            let remPayQty = rAmt;
+            const rateDA = sAmt / rAmt;
+            while (remPayQty > 1e-6 && dq.length > 0) {
+              const dLot = dq[0];
+              const unliq = dLot.initialQty - dLot.settledDebtQty;
+              const take = Math.min(unliq, remPayQty);
+              const sliceCostDA = take * rateDA;
+              dLot.settledSlices.push({
+                sliceId: "SL-" + (sliceSeq++),
+                qty: take,
+                rateDA,
+                amountDA: sliceCostDA,
+                txIdx: tx._idx
+              });
+              dLot.settledDebtQty += take;
+              settledDebtCostDA += sliceCostDA;
+              remPayQty -= take;
+              if (dLot.settledDebtQty >= dLot.initialQty - 1e-6) {
+                dLot.debtStatus = "FULLY_PAID";
+                dq.shift();
+              } else {
+                dLot.debtStatus = "PARTIALLY_PAID";
+              }
+            }
+          }
+        }
 
-          if (recCur === "DA") {
-            newLotCostDA = recAmt;
-            if (sentCur !== "DA" && sentAmt > 0 && costTransferredDA > 0) {
-              fxGainDA = Number((recAmt - costTransferredDA).toFixed(2));
+        let createdLot = null;
+        if (rAmt > 0 && rAcc) {
+          addBal(rAcc, rCur, rAmt);
+          const initialCostDA = rCur === "DA"
+            ? rAmt
+            : (sCur === "DA" && sAmt > 0 ? sAmt : (costOutDA > 0 ? costOutDA : (tx.ManualCostDA > 0 ? tx.ManualCostDA : null)));
+
+          createdLot = {
+            lotId: "LOT-" + String(lotSeq++).padStart(4, "0"),
+            txIdx: tx._idx,
+            acc: rAcc,
+            cur: rCur,
+            desc,
+            person,
+            initialQty: rAmt,
+            remainingQty: rAmt,
+            settledDebtQty: 0,
+            settledSlices: [],
+            debtStatus: isCreditPurchase ? "UNSETTLED_DEBT" : "NONE",
+            totalCostDA: isCreditPurchase ? null : initialCostDA,
+            isPendingDebtReval: isCreditPurchase
+          };
+          lots.push(createdLot);
+          getQueue(walletQueues, rAcc, rCur).push(createdLot);
+          if (isCreditPurchase) {
+            getQueue(debtQueues, rAcc, rCur).push(createdLot);
+          }
+
+          logAccTx(rAcc, rCur, rAmt, tx, "وارد / مستلم", createdLot.totalCostDA || 0);
+
+          const pRec = getPerson(person, rCur);
+          if (pRec) {
+            if (rAcc === "إقراض") pRec.lent += rAmt;
+            if (rAcc === "إقتراض" || rAcc === "اقتراض") pRec.borrowed += rAmt;
+            if (rAcc === "أمانات") pRec.trust += rAmt;
+          }
+        }
+
+        return { tx, costOutDA, settledDebtCostDA, createdLot, consumedLots };
+      });
+
+      // المرحلة 2: إعادة تقييم الديون التي تم سدادها بالدينار بأثر رجعي
+      for (const lot of lots) {
+        if (lot.isPendingDebtReval && lot.settledSlices.length > 0) {
+          const settledSumDA = lot.settledSlices.reduce((s, sl) => s + sl.amountDA, 0);
+          if (lot.debtStatus === "FULLY_PAID" || lot.settledDebtQty >= lot.initialQty - 1e-6) {
+            lot.totalCostDA = settledSumDA;
+            lot.isPendingDebtReval = false;
+          } else if (lot.settledDebtQty > 0) {
+            const avgRate = settledSumDA / lot.settledDebtQty;
+            lot.totalCostDA = avgRate * lot.initialQty;
+            lot.isPendingDebtReval = false;
+          }
+        }
+      }
+
+      // المرحلة 3: حساب فروق التحويل وتكلفة المنتجات/التجارة والتكلفة المتبقية لكل حساب
+      const remainingCostDA = {};
+      for (const [k, q] of Object.entries(walletQueues)) {
+        remainingCostDA[k] = q.reduce((sum, l) => sum + (l.totalCostDA || 0), 0);
+      }
+
+      const enrichedTx = rowMeta.map(({ tx, costOutDA, settledDebtCostDA, createdLot }) => {
+        let fxGainDA = null;
+        let effectiveCostDA = 0;
+
+        if (createdLot) {
+          if (tx.RecCur === "DA") {
+            effectiveCostDA = settledDebtCostDA > 0 ? settledDebtCostDA : costOutDA;
+            if (tx.SentCur !== "DA" && tx.SentAmt > 0 && costOutDA > 0) {
+              fxGainDA = Number((tx.RecAmt - costOutDA).toFixed(2));
               totalFxGainDA += fxGainDA;
             }
           } else {
-            // ينقل تكلفة DA المتراكمة عبر سلسلة التحويل (مثلاً DA -> EUR ثم EUR -> USD ثم USD -> منتجات AliExpress)
-            newLotCostDA = sentCur === "DA" ? sentAmt : costTransferredDA;
+            effectiveCostDA = createdLot.totalCostDA !== null ? Number(createdLot.totalCostDA.toFixed(2)) : 0;
+            if (isTradeAccountOrDesc(tx.RecAcc, tx.Desc) && createdLot.totalCostDA !== null) {
+              totalTradeCostDA += createdLot.totalCostDA;
+            }
           }
+        } else {
+          effectiveCostDA = Number(costOutDA.toFixed(2));
+        }
 
-          wallet.push({ amount: recAmt, remaining: recAmt, costDA: newLotCostDA });
-
-          const isAliExpress =
-            recAcc.toLowerCase().includes("aliexpress") ||
-            recAcc.includes("أليكسبراس") ||
-            desc.toLowerCase().includes("aliexpress") ||
-            desc.includes("أليكسبراس");
-
-          if (isAliExpress && newLotCostDA > 0) {
-            totalTradeCostDA += newLotCostDA;
-          }
-
-          if (fxGainDA !== null || isAliExpress || sentCur !== recCur) {
-            fxAndTradeLog.push({
-              date, desc, person, sentAmt, sentCur, sentAcc, recAmt, recCur, recAcc, isAliExpress,
-              costDA: Number((recCur === "DA" ? costTransferredDA : newLotCostDA).toFixed(2)),
-              fxGainDA
-            });
-          }
-
-          const pRec = getPerson(person, recCur);
-          if (pRec) {
-            if (recAcc === "إقراض") pRec.lent += recAmt;
-            if (recAcc === "إقتراض" || recAcc === "اقتراض") pRec.borrowed += recAmt;
-            if (recAcc === "أمانات") pRec.trust += recAmt;
-          }
+        const isTrade = isTradeAccountOrDesc(tx.RecAcc, tx.Desc);
+        if (fxGainDA !== null || isTrade || (tx.SentCur && tx.RecCur && tx.SentCur !== tx.RecCur) || (createdLot && createdLot.isPendingDebtReval)) {
+          fxAndTradeLog.push({
+            date: tx.Date,
+            desc: tx.Desc,
+            person: tx.Person,
+            sentAmt: tx.SentAmt,
+            sentCur: tx.SentCur,
+            sentAcc: tx.SentAcc,
+            recAmt: tx.RecAmt,
+            recCur: tx.RecCur,
+            recAcc: tx.RecAcc,
+            isTradeOrProduct: isTrade,
+            pendingReval: Boolean(createdLot && createdLot.isPendingDebtReval),
+            costDA: effectiveCostDA,
+            fxGainDA
+          });
         }
 
         return {
           ...tx,
-          ID: String(tx.ID || tx.id || ""),
-          Date: date,
-          Type: type,
-          Desc: desc,
-          Person: person,
-          SentAmt: sentAmt,
-          SentCur: sentCur,
-          SentAcc: sentAcc,
-          RecAmt: recAmt,
-          RecCur: recCur,
-          RecAcc: recAcc,
-          costDA: Number((recCur === "DA" ? costTransferredDA : newLotCostDA).toFixed(2)),
-          fxGainDA
+          costDA: effectiveCostDA,
+          fxGainDA,
+          pendingReval: Boolean(createdLot && createdLot.isPendingDebtReval)
         };
       });
 
-      const remainingCostDA = {};
-      for (const [k, lots] of Object.entries(fifoWallets)) {
-        remainingCostDA[k] = lots.reduce((sum, l) => sum + (l.costDA || 0), 0);
-      }
+      return {
+        balances,
+        remainingCostDA,
+        accountTxHistory,
+        peopleMap,
+        fxAndTradeLog,
+        totalFxGainDA,
+        totalTradeCostDA,
+        enrichedTx
+      };
+    }
 
-      return { balances, remainingCostDA, peopleMap, fxAndTradeLog, totalFxGainDA, totalTradeCostDA, enrichedTx };
+    async function checkLicenseStatus() {
+      const licUrl = (state.licenseWebAppUrl || "").trim();
+      const email = (state.licenseEmail || "").trim().toLowerCase();
+      if (!licUrl || !email) {
+        state.licenseValid = true;
+        updateLicenseBadge();
+        return true;
+      }
+      try {
+        const sep = licUrl.includes("?") ? "&" : "?";
+        const res = await fetch(`${licUrl}${sep}action=checkLicense&email=${encodeURIComponent(email)}`);
+        const data = await res.json();
+        state.licenseValid = Boolean(data && data.active === true);
+        persistLocal();
+        updateLicenseBadge();
+        return state.licenseValid;
+      } catch (e) {
+        return state.licenseValid;
+      }
+    }
+
+    async function verifyAndSync() {
+      const ok = await checkLicenseStatus();
+      if (!ok) {
+        document.getElementById("sync-status-sub").textContent = "المزامنة متوقفة — تحقق من الترخيص في تبويب الحسابات";
+        return;
+      }
+      await syncFromSheet();
     }
 
     async function syncFromSheet() {
+      if (!state.licenseValid) return showToast("الترخيص غير نشط");
       const url = (state.webAppUrl || "").trim();
-      if (!url) return showToast("يرجى إدخال رابط Web App");
+      if (!url) return showToast("يرجى إدخال رابط Web App الخاص بالمستخدم");
       const sub = document.getElementById("sync-status-sub");
       sub.textContent = "جاري السحب من Google Sheets...";
       try {
         const res = await fetch(url);
         const data = await res.json();
-        if (Array.isArray(data.accounts) && data.accounts.length > 0) {
-          state.accounts = data.accounts.filter(a => a && a.Name);
-        }
-        if (Array.isArray(data.transactions)) {
-          state.transactions = data.transactions.filter(t => t && (t.ID || t.Desc || Number(t.SentAmt) || Number(t.RecAmt)));
-        }
-        if (Array.isArray(data.people)) {
-          state.peopleContacts = data.people.filter(p => p && p.Name);
-        }
-        if (Array.isArray(data.reminders)) {
-          state.reminders = data.reminders.filter(r => r && (r.ID || r.Person));
-        }
+        if (Array.isArray(data.accounts) && data.accounts.length > 0) state.accounts = data.accounts.filter(a => a && a.Name);
+        if (Array.isArray(data.transactions)) state.transactions = data.transactions.filter(t => t && (t.ID || t.Desc || Number(t.SentAmt) || Number(t.RecAmt)));
+        if (Array.isArray(data.people)) state.peopleContacts = data.people.filter(p => p && p.Name);
+        if (Array.isArray(data.reminders)) state.reminders = data.reminders.filter(r => r && (r.ID || r.Person));
         persistLocal();
         renderAll();
         sub.textContent = `تمت المزامنة: ${state.transactions.length} معاملة`;
@@ -743,6 +960,7 @@
     }
 
     async function postToSheet(payload) {
+      if (!state.licenseValid) return;
       const url = (state.webAppUrl || "").trim();
       if (!url) return;
       try {
@@ -751,7 +969,7 @@
     }
 
     function renderAll() {
-      const engine = runMaliSmartEngine(state.transactions);
+      const engine = runMaliValuationEngine(state.transactions);
       lastEngineResult = engine;
       populateSelectsAndDatalist();
       renderDashboard(engine);
@@ -769,8 +987,8 @@
         if (t.RecAcc) accNames.add(String(t.RecAcc).trim());
       });
       const opts = Array.from(accNames).map(n => `<option value="${n}">${n}</option>`).join("");
-      document.getElementById("tx-sent-acc").innerHTML = opts;
-      document.getElementById("tx-rec-acc").innerHTML = opts;
+      document.getElementById("tx-sent-acc").innerHTML = `<option value="">— بدون (دين/أجل) —</option>` + opts;
+      document.getElementById("tx-rec-acc").innerHTML = `<option value="">— بدون —</option>` + opts;
 
       const pNames = new Set();
       state.peopleContacts.forEach(p => p.Name && pNames.add(String(p.Name).trim()));
@@ -799,16 +1017,18 @@
     function openLiquidityBreakdown(cur) {
       if (!lastEngineResult) return;
       const { total, items } = getLiquidityByCurrency(cur, lastEngineResult.balances);
+      document.getElementById("quick-fix-panel").classList.add("hidden");
       document.getElementById("liq-modal-title").textContent = `تفاصيل السيولة بعملة ${cur}`;
+      document.getElementById("liq-modal-sub").textContent = "اضغط على أي حساب فرعي لعرض معاملاته وإضافة رصيد افتتاحي";
       document.getElementById("liq-modal-list").innerHTML = items.length
         ? items.map(it => `
-            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between">
+            <button type="button" onclick="openAccountTransactionsModal('${it.name.replace(/'/g, "\\'")}', '${cur}')" class="w-full text-right p-3 rounded-xl bg-slate-50 hover:bg-indigo-50/60 border border-slate-100 flex items-center justify-between transition">
               <div>
                 <div class="font-extrabold text-slate-900">${it.name}</div>
-                <div class="text-[11px] text-slate-400">${it.category === "cash" ? "صندوق نقدي" : "محفظة / حساب"}</div>
+                <div class="text-[11px] text-slate-400">${it.category === "cash" ? "صندوق نقدي" : "محفظة / حساب"} • اضغط لعرض المعاملات</div>
               </div>
               <div class="font-black tabular-nums ${it.balance < 0 ? "text-rose-600" : "text-emerald-700"}">${fmt(it.balance)} ${cur}</div>
-            </div>
+            </button>
           `).join("")
         : `<p class="text-center text-slate-400 py-6 text-xs">لا توجد أرصدة نشطة في محافظ/صناديق ${cur}</p>`;
       document.getElementById("liq-modal-total").innerHTML = `<span>الإجمالي (${cur})</span><span>${fmt(total)} ${cur}</span>`;
@@ -816,8 +1036,95 @@
       lucide.createIcons();
     }
 
+    function openAccountTransactionsModal(accName, cur) {
+      if (!lastEngineResult) return;
+      const key = `${accName}|${cur}`;
+      const history = lastEngineResult.accountTxHistory[key] || [];
+      const currentBal = lastEngineResult.balances[key] || 0;
+      const remCostDA = lastEngineResult.remainingCostDA[key] || 0;
+
+      document.getElementById("liq-modal-title").textContent = `حساب: ${accName} (${cur})`;
+      document.getElementById("liq-modal-sub").textContent = `كل المعاملات التي شكّلت هذا الرصيد (${history.length} حركة)`;
+
+      document.getElementById("liq-modal-list").innerHTML = history.length
+        ? history.slice().reverse().map(h => `
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="font-bold text-slate-800 truncate">${h.desc || h.type} ${h.person ? `• <span class="text-indigo-600">${h.person}</span>` : ""}</div>
+                <div class="text-[11px] text-slate-400">${h.date || "—"} • ${h.type} (${h.role})</div>
+              </div>
+              <div class="text-left shrink-0 tabular-nums">
+                <div class="font-black ${h.delta >= 0 ? "text-emerald-700" : "text-rose-600"}">${h.delta >= 0 ? "+" : ""}${fmt(h.delta)} ${cur}</div>
+                ${Math.abs(h.costImpactDA) > 0.01 ? `<div class="text-[10px] text-slate-500">أثر DA: ${fmt(h.costImpactDA)}</div>` : ""}
+              </div>
+            </div>
+          `).join("")
+        : `<p class="text-center text-slate-400 py-5 text-xs">لا توجد معاملات مسجلة على هذا الحساب بعد.</p>`;
+
+      document.getElementById("liq-modal-total").innerHTML = `
+        <span>الرصيد الصافي: <strong>${fmt(currentBal)} ${cur}</strong></span>
+        <span class="text-indigo-700 text-xs">التكلفة المتبقية: ${fmt(remCostDA)} DA</span>
+      `;
+
+      document.getElementById("qf-acc").value = accName;
+      document.getElementById("qf-cur").value = cur;
+      document.getElementById("qf-date").value = new Date().toISOString().split("T")[0];
+      document.getElementById("qf-amt").value = "";
+      document.getElementById("qf-cost-da").value = "";
+      document.getElementById("qf-desc").value = "رصيد افتتاحي";
+      document.getElementById("quick-fix-panel").classList.remove("hidden");
+
+      document.getElementById("liquidity-modal").classList.remove("hidden");
+      lucide.createIcons();
+    }
+
     function closeLiquidityModal() {
       document.getElementById("liquidity-modal").classList.add("hidden");
+    }
+
+    async function saveQuickOpeningOrMissingTx(e) {
+      e.preventDefault();
+      const acc = document.getElementById("qf-acc").value;
+      const cur = document.getElementById("qf-cur").value;
+      const mode = document.getElementById("qf-mode").value;
+      const amt = parseFloat(document.getElementById("qf-amt").value) || 0;
+      const costDA = parseFloat(document.getElementById("qf-cost-da").value) || 0;
+      const date = document.getElementById("qf-date").value;
+      const desc = document.getElementById("qf-desc").value.trim() || "رصيد افتتاحي";
+      if (amt <= 0) return;
+
+      const tx = {
+        ID: "TX-" + Date.now(),
+        Date: date,
+        Type: mode === "IN" ? "دخل" : "مصروف",
+        Desc: desc,
+        Person: "",
+        SentAmt: mode === "OUT" ? amt : (cur !== "DA" && costDA > 0 ? costDA : 0),
+        SentCur: mode === "OUT" ? cur : "DA",
+        SentAcc: mode === "OUT" ? acc : (cur !== "DA" && costDA > 0 ? "الصندوق النقدي" : ""),
+        RecAmt: mode === "IN" ? amt : 0,
+        RecCur: cur,
+        RecAcc: mode === "IN" ? acc : "",
+        Fee: 0,
+        CostDA: costDA || (cur === "DA" ? amt : 0),
+        DueDate: "",
+        repeatDays: 3
+      };
+
+      state.transactions.push(tx);
+      persistLocal();
+      renderAll();
+      openAccountTransactionsModal(acc, cur);
+      await postToSheet({
+        action: "ADD_TX",
+        data: {
+          id: tx.ID, date: tx.Date, type: tx.Type, desc: tx.Desc, person: "",
+          sentAmt: tx.SentAmt, sentCur: tx.SentCur, sentAcc: tx.SentAcc,
+          recAmt: tx.RecAmt, recCur: tx.RecCur, recAcc: tx.RecAcc,
+          fee: 0, costDA: tx.CostDA, dueDate: "", repeatDays: 3
+        }
+      });
+      showToast("تمت إضافة الرصيد / المعاملة وإعادة الحساب");
     }
 
     function renderDashboard(engine) {
@@ -836,16 +1143,19 @@
 
       const logEl = document.getElementById("dash-fx-log");
       if (engine.fxAndTradeLog.length === 0) {
-        logEl.innerHTML = `<p class="text-slate-400 text-center py-6">لا توجد عمليات تحويل عملات أو أليكسبراس بعد.</p>`;
+        logEl.innerHTML = `<p class="text-slate-400 text-center py-6">لا توجد عمليات تحويل عملات أو تجارة/منتجات بعد.</p>`;
       } else {
         logEl.innerHTML = engine.fxAndTradeLog.slice().reverse().slice(0, 10).map(item => `
-          <div class="p-2.5 rounded-xl ${item.isAliExpress ? "bg-indigo-50/60 border border-indigo-100" : "bg-slate-50 border border-slate-100"} flex items-center justify-between gap-2">
+          <div class="p-2.5 rounded-xl ${item.pendingReval ? "bg-amber-50/70 border border-amber-200" : (item.isTradeOrProduct ? "bg-indigo-50/60 border border-indigo-100" : "bg-slate-50 border border-slate-100")} flex items-center justify-between gap-2">
             <div class="min-w-0">
               <div class="font-bold text-slate-800 truncate">${item.desc || item.recAcc} ${item.person ? `• <span class="text-indigo-600">${item.person}</span>` : ""}</div>
-              <div class="text-[11px] text-slate-500">${item.sentAmt} ${item.sentCur} (${item.sentAcc}) ← ${item.recAmt} ${item.recCur} (${item.recAcc})</div>
+              <div class="text-[11px] text-slate-500">${item.sentAmt} ${item.sentCur} (${item.sentAcc || "دين"}) ← ${item.recAmt} ${item.recCur} (${item.recAcc})</div>
             </div>
             <div class="text-left shrink-0 tabular-nums">
-              <div class="font-extrabold text-slate-800">تكلفة: ${fmt(item.costDA)} DA</div>
+              ${item.pendingReval
+                ? `<div class="font-bold text-amber-800">دين — يُقيّم عند السداد</div>`
+                : `<div class="font-extrabold text-slate-800">تكلفة: ${fmt(item.costDA)} DA</div>`
+              }
               ${item.fxGainDA !== null ? `<div class="text-[11px] font-bold ${item.fxGainDA >= 0 ? "text-emerald-600" : "text-rose-600"}">فرق: ${item.fxGainDA >= 0 ? "+" : ""}${fmt(item.fxGainDA)} DA</div>` : ""}
             </div>
           </div>
@@ -858,11 +1168,11 @@
             const [acc, cur] = k.split("|");
             const costDA = engine.remainingCostDA[k] || 0;
             return `
-              <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
-                <div class="text-[11px] font-bold text-slate-500 truncate">${acc}</div>
+              <button type="button" onclick="openAccountTransactionsModal('${acc.replace(/'/g, "\\'")}', '${cur}')" class="text-right p-2.5 rounded-xl bg-slate-50 hover:bg-indigo-50/60 border border-slate-100 transition">
+                <div class="text-[11px] font-bold text-slate-600 truncate">${acc}</div>
                 <div class="text-xs font-black mt-0.5 tabular-nums ${v < 0 ? "text-rose-600" : "text-slate-900"}">${fmt(v)} <span class="text-[10px] text-slate-400">${cur}</span></div>
                 ${cur !== "DA" && Math.abs(costDA) > 0.01 ? `<div class="text-[10px] text-indigo-600 font-bold tabular-nums">تكلفة: ${fmt(costDA)} DA</div>` : ""}
-              </div>
+              </button>
             `;
           }).join("")
         : `<p class="col-span-2 text-xs text-slate-400 text-center py-6">لا توجد أرصدة غير صفرية بعد</p>`;
@@ -891,13 +1201,15 @@
       tbody.innerHTML = list.map(t => `
         <tr class="hover:bg-slate-50">
           <td class="py-3 px-4 text-xs text-slate-500 tabular-nums">${t.Date || "—"}</td>
-          <td class="py-3 px-4"><span class="px-2 py-0.5 text-xs font-bold rounded-full bg-indigo-50 text-indigo-700">${t.Type}</span></td>
+          <td class="py-3 px-4">
+            <span class="px-2 py-0.5 text-xs font-bold rounded-full ${t.pendingReval ? "bg-amber-100 text-amber-800" : "bg-indigo-50 text-indigo-700"}">${t.pendingReval ? "دين معلق التقييم" : t.Type}</span>
+          </td>
           <td class="py-3 px-4">
             <div class="font-bold text-slate-900">${t.Desc}</div>
             ${t.Person ? `<div class="text-xs font-bold text-indigo-600">${t.Person}</div>` : ""}
           </td>
-          <td class="py-3 px-4 text-xs tabular-nums"><span class="font-bold">${fmt(t.SentAmt)} ${t.SentCur}</span> <span class="text-slate-400">(${t.SentAcc})</span></td>
-          <td class="py-3 px-4 text-xs tabular-nums"><span class="font-bold">${fmt(t.RecAmt)} ${t.RecCur}</span> <span class="text-slate-400">(${t.RecAcc})</span></td>
+          <td class="py-3 px-4 text-xs tabular-nums"><span class="font-bold">${fmt(t.SentAmt)} ${t.SentCur}</span> <span class="text-slate-400">(${t.SentAcc || "—"})</span></td>
+          <td class="py-3 px-4 text-xs tabular-nums"><span class="font-bold">${fmt(t.RecAmt)} ${t.RecCur}</span> <span class="text-slate-400">(${t.RecAcc || "—"})</span></td>
           <td class="py-3 px-4 text-xs tabular-nums font-bold">
             ${fmt(t.costDA)} DA
             ${t.fxGainDA !== null ? `<div class="text-[11px] ${t.fxGainDA >= 0 ? "text-emerald-600" : "text-rose-600"}">فرق: ${t.fxGainDA >= 0 ? "+" : ""}${fmt(t.fxGainDA)}</div>` : ""}
@@ -913,7 +1225,7 @@
         <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-2">
           <div class="flex items-start justify-between gap-2">
             <div>
-              <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-indigo-50 text-indigo-700">${t.Type}</span>
+              <span class="px-2 py-0.5 text-[10px] font-bold rounded-full ${t.pendingReval ? "bg-amber-100 text-amber-800" : "bg-indigo-50 text-indigo-700"}">${t.pendingReval ? "دين معلق التقييم" : t.Type}</span>
               <div class="font-extrabold text-slate-900 text-sm mt-1">${t.Desc}</div>
               <div class="text-[11px] text-slate-400">${t.Date || "—"} ${t.Person ? `• <strong class="text-indigo-600">${t.Person}</strong>` : ""}</div>
             </div>
@@ -923,7 +1235,7 @@
             </div>
           </div>
           <div class="flex items-center justify-between pt-2 border-t border-slate-100 text-xs">
-            <span class="text-slate-500">${t.SentAcc} ← ${t.RecAcc} • <strong class="text-slate-700">${fmt(t.costDA)} DA</strong></span>
+            <span class="text-slate-500">${t.SentAcc || "—"} ← ${t.RecAcc || "—"} • <strong class="text-slate-700">${fmt(t.costDA)} DA</strong></span>
             <div class="flex items-center gap-3">
               <button onclick="openEditTransaction('${t.ID}')" class="text-indigo-600 font-bold text-xs">تعديل</button>
               <button onclick="deleteTransaction('${t.ID}')" class="text-rose-600 font-bold text-xs">حذف</button>
@@ -1002,7 +1314,7 @@
         const [acc, cur] = k.split("|");
         const costDA = remainingCostDA ? (remainingCostDA[k] || 0) : 0;
         return `
-          <tr class="hover:bg-slate-50">
+          <tr onclick="openAccountTransactionsModal('${acc.replace(/'/g, "\\'")}', '${cur}')" class="hover:bg-indigo-50/50 cursor-pointer transition">
             <td class="py-3 px-4 font-bold text-slate-900">${acc}</td>
             <td class="py-3 px-4 text-xs font-bold">${cur}</td>
             <td class="py-3 px-4 font-extrabold tabular-nums ${bal < 0 ? "text-rose-600" : "text-slate-900"}">${fmt(bal)}</td>
@@ -1030,6 +1342,8 @@
       document.getElementById("tx-modal-title").textContent = "معاملة مالية جديدة";
       document.getElementById("tx-date").value = new Date().toISOString().split("T")[0];
       document.getElementById("tx-repeat-days").value = 3;
+      document.getElementById("smart-clarify-box").classList.add("hidden");
+      pendingClarificationTx = null;
       document.getElementById("tx-modal").classList.remove("hidden");
       lucide.createIcons();
     }
@@ -1052,6 +1366,8 @@
       document.getElementById("tx-desc").value = tx.Desc || "";
       document.getElementById("tx-due-date").value = formatDateClean(tx.DueDate);
       document.getElementById("tx-repeat-days").value = tx.repeatDays || tx.RepeatDays || 3;
+      document.getElementById("smart-clarify-box").classList.add("hidden");
+      pendingClarificationTx = null;
       document.getElementById("tx-modal").classList.remove("hidden");
       lucide.createIcons();
     }
@@ -1071,7 +1387,51 @@
       }
     }
 
-    async function saveTransaction(e) {
+    function detectAmbiguity(tx) {
+      if (tx.Person && tx.Type === "تحويل") {
+        return {
+          question: `لقد ذكرت الشخص "${tx.Person}" مع نوع "تحويل". كيف نصنّف هذه العملية؟`,
+          options: [
+            { label: "إقراض (لي عنده)", type: "إقراض", recAcc: "إقراض" },
+            { label: "اقتراض (له عندي)", type: "اقتراض", sentAcc: "اقتراض" },
+            { label: "أمانة", type: "أمانة", recAcc: "أمانات" },
+            { label: "تحويل عادي", type: "تحويل" }
+          ]
+        };
+      }
+      if (tx.SentCur !== tx.RecCur && tx.SentAmt > 0 && tx.Type === "تحويل") {
+        return {
+          question: `تحويل بين عملتين (${tx.SentCur} → ${tx.RecCur}). هل هو شراء عملة لتجارة/منتجات أم تحويل عادي؟`,
+          options: [
+            { label: "شراء عملة لتجارة / منتجات", type: "شراء عملة-تجارة" },
+            { label: "تحويل عادي بين حساباتي", type: "تحويل" }
+          ]
+        };
+      }
+      return null;
+    }
+
+    function applyClarificationChoice(opt) {
+      if (!pendingClarificationTx) return;
+      if (opt.type) {
+        pendingClarificationTx.Type = opt.type;
+        document.getElementById("tx-type").value = opt.type;
+      }
+      if (opt.recAcc && state.accounts.some(a => a.Name === opt.recAcc)) {
+        pendingClarificationTx.RecAcc = opt.recAcc;
+        document.getElementById("tx-rec-acc").value = opt.recAcc;
+      }
+      if (opt.sentAcc && state.accounts.some(a => a.Name === opt.sentAcc)) {
+        pendingClarificationTx.SentAcc = opt.sentAcc;
+        document.getElementById("tx-sent-acc").value = opt.sentAcc;
+      }
+      const chosen = pendingClarificationTx;
+      pendingClarificationTx = null;
+      document.getElementById("smart-clarify-box").classList.add("hidden");
+      finalizeSaveTransaction(chosen);
+    }
+
+    async function handleTransactionSubmit(e) {
       e.preventDefault();
       const editId = document.getElementById("tx-edit-id").value;
       const isEdit = Boolean(editId);
@@ -1089,11 +1449,37 @@
         RecAcc: document.getElementById("tx-rec-acc").value,
         Fee: 0,
         DueDate: document.getElementById("tx-due-date").value || "",
-        repeatDays: parseInt(document.getElementById("tx-repeat-days").value, 10) || 3
+        repeatDays: parseInt(document.getElementById("tx-repeat-days").value, 10) || 3,
+        _isEdit: isEdit
       };
 
+      const amb = !isEdit ? detectAmbiguity(tx) : null;
+      if (amb) {
+        pendingClarificationTx = tx;
+        document.getElementById("smart-clarify-question").textContent = amb.question;
+        const boxOpts = document.getElementById("smart-clarify-options");
+        boxOpts.innerHTML = "";
+        amb.options.forEach(o => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "px-3 py-1.5 bg-white hover:bg-sky-100 text-sky-900 border border-sky-300 rounded-lg text-xs font-bold transition";
+          btn.textContent = o.label;
+          btn.onclick = () => applyClarificationChoice(o);
+          boxOpts.appendChild(btn);
+        });
+        document.getElementById("smart-clarify-box").classList.remove("hidden");
+        return;
+      }
+
+      await finalizeSaveTransaction(tx);
+    }
+
+    async function finalizeSaveTransaction(tx) {
+      const isEdit = Boolean(tx._isEdit);
+      delete tx._isEdit;
+
       if (isEdit) {
-        const idx = state.transactions.findIndex(t => String(t.ID || t.id) === String(editId));
+        const idx = state.transactions.findIndex(t => String(t.ID || t.id) === String(tx.ID));
         if (idx > -1) state.transactions[idx] = { ...state.transactions[idx], ...tx };
       } else {
         state.transactions.push(tx);
@@ -1192,8 +1578,11 @@
 
     function saveWebAppUrl() {
       state.webAppUrl = document.getElementById("webapp-url-input").value.trim() || DEFAULT_WEBAPP_URL;
+      state.licenseEmail = document.getElementById("user-license-email").value.trim();
+      state.licenseWebAppUrl = document.getElementById("license-webapp-input").value.trim();
       persistLocal();
-      showToast("تم حفظ الرابط");
+      updateLicenseBadge();
+      showToast("تم حفظ إعدادات المستخدم والترخيص");
     }
 
     function addAccount(e) {
@@ -1210,13 +1599,17 @@
     }
 
     function clearLocalData() {
-      localStorage.clear();
+      localStorage.removeItem(STORAGE_KEYS.TX);
+      localStorage.removeItem(STORAGE_KEYS.REM);
+      localStorage.removeItem(STORAGE_KEYS.PEOPLE);
+      localStorage.removeItem(STORAGE_KEYS.ACC);
       state.transactions = [];
       state.reminders = [];
       state.peopleContacts = [];
       state.accounts = [...DEFAULT_ACCOUNTS];
+      persistLocal();
       renderAll();
-      syncFromSheet();
+      verifyAndSync();
     }
 
     function exportCSV() {
