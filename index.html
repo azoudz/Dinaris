@@ -4,47 +4,27 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>مالي | إدارة المعاملات المالية الشخصية</title>
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Cairo -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-  <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: { sans: ['Cairo', 'sans-serif'] },
-          colors: {
-            brand: {
-              50: '#eef2ff', 100: '#e0e7ff', 500: '#6366f1',
-              600: '#4f46e5', 700: '#4338ca', 900: '#312e81',
-            }
-          }
+          fontFamily: { sans: ['Cairo', 'sans-serif'] }
         }
       }
     }
   </script>
   <style>
-    body {
-      font-family: 'Cairo', sans-serif;
-      background-color: #f8fafc;
-      color: #0f172a;
-      -webkit-tap-highlight-color: transparent;
-    }
+    body { font-family: 'Cairo', sans-serif; background-color: #f8fafc; color: #0f172a; }
     .tabular-nums { font-variant-numeric: tabular-nums; }
     .nav-active { background-color: #eef2ff; color: #4f46e5; font-weight: 800; }
     .mob-nav-active { color: #4f46e5; }
     .fade-in { animation: fadeIn 0.2s ease-out; }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    ::-webkit-scrollbar { width: 5px; height: 5px; }
-    ::-webkit-scrollbar-track { background: #f1f5f9; }
-    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col lg:flex-row">
@@ -62,24 +42,24 @@
     </div>
 
     <nav class="flex-1 p-3 space-y-1">
-      <button onclick="switchTab('dashboard')" id="desk-nav-dashboard" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm text-slate-600 hover:bg-slate-50 transition nav-active">
+      <button onclick="switchTab('dashboard')" id="desk-nav-dashboard" class="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm text-slate-600 hover:bg-slate-50 transition nav-active">
         <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
         <span>الرئيسية</span>
       </button>
-      <button onclick="switchTab('transactions')" id="desk-nav-transactions" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm text-slate-600 hover:bg-slate-50 transition">
+      <button onclick="switchTab('transactions')" id="desk-nav-transactions" class="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm text-slate-600 hover:bg-slate-50 transition">
         <i data-lucide="arrow-left-right" class="w-4 h-4"></i>
         <span>المعاملات</span>
       </button>
-      <button onclick="switchTab('people')" id="desk-nav-people" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm text-slate-600 hover:bg-slate-50 transition">
+      <button onclick="switchTab('people')" id="desk-nav-people" class="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm text-slate-600 hover:bg-slate-50 transition">
         <i data-lucide="users" class="w-4 h-4"></i>
         <span>الأشخاص والديون</span>
       </button>
-      <button onclick="switchTab('reminders')" id="desk-nav-reminders" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm text-slate-600 hover:bg-slate-50 transition">
+      <button onclick="switchTab('reminders')" id="desk-nav-reminders" class="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm text-slate-600 hover:bg-slate-50 transition">
         <i data-lucide="bell-ring" class="w-4 h-4"></i>
         <span>التذكيرات</span>
         <span id="sidebar-rem-badge" class="mr-auto bg-amber-100 text-amber-800 text-[11px] font-extrabold px-2 py-0.5 rounded-full">0</span>
       </button>
-      <button onclick="switchTab('accounts')" id="desk-nav-accounts" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm text-slate-600 hover:bg-slate-50 transition">
+      <button onclick="switchTab('accounts')" id="desk-nav-accounts" class="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm text-slate-600 hover:bg-slate-50 transition">
         <i data-lucide="layers" class="w-4 h-4"></i>
         <span>الحسابات والربط</span>
       </button>
@@ -99,7 +79,6 @@
 
   <!-- Main Content -->
   <div class="flex-1 lg:mr-64 flex flex-col min-h-screen pb-24 lg:pb-8">
-    <!-- Top Header -->
     <header class="sticky top-0 z-20 bg-white/90 backdrop-blur-md border-b border-slate-200 px-4 sm:px-6 py-3 flex items-center justify-between">
       <div class="flex items-center gap-3">
         <div class="lg:hidden w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm">
@@ -107,14 +86,14 @@
         </div>
         <div>
           <h2 id="page-title" class="text-lg sm:text-xl font-extrabold text-slate-900">الرئيسية</h2>
-          <p id="sync-status-sub" class="text-[11px] text-slate-500">جاهز للعمل • تخزين محلي + Google Sheets</p>
+          <p id="sync-status-sub" class="text-[11px] text-slate-500">جاهز للمزامنة مع Google Sheets</p>
         </div>
       </div>
 
       <div class="flex items-center gap-2">
-        <button onclick="syncFromSheet()" id="header-sync-btn" class="flex items-center gap-1.5 px-3 py-2 text-xs font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-lg transition active:scale-95">
+        <button onclick="syncFromSheet()" class="flex items-center gap-1.5 px-3 py-2 text-xs font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-lg transition active:scale-95">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span class="hidden sm:inline">مزامنة</span>
+          <span>مزامنة</span>
         </button>
         <button onclick="openModal()" class="flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg shadow-sm transition active:scale-95">
           <i data-lucide="plus" class="w-4 h-4"></i>
@@ -123,12 +102,10 @@
       </div>
     </header>
 
-    <!-- Main Container -->
     <main class="flex-1 p-4 sm:p-6 max-w-7xl w-full mx-auto space-y-6">
 
       <!-- TAB 1: DASHBOARD -->
       <section id="tab-dashboard" class="fade-in space-y-6">
-        <!-- Active / Due Reminders Alert Strip -->
         <div id="dash-reminders-alert" class="hidden bg-amber-50 border border-amber-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="flex items-center gap-3">
             <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
@@ -136,7 +113,7 @@
             </div>
             <div>
               <h3 id="dash-rem-title" class="text-sm font-extrabold text-amber-900">تذكيرات مستحقة أو نشطة</h3>
-              <p id="dash-rem-sub" class="text-xs text-amber-700">يتم إرسال التنبيهات عبر البريد الإلكتروني حسب المدة المحددة.</p>
+              <p class="text-xs text-amber-700">يتم إرسال التنبيهات عبر البريد الإلكتروني حسب المدة المحددة.</p>
             </div>
           </div>
           <button onclick="switchTab('reminders')" class="px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold rounded-xl shrink-0 transition">
@@ -144,7 +121,6 @@
           </button>
         </div>
 
-        <!-- Currency Liquidity Cards -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
             <div class="flex items-center justify-between mb-2">
@@ -161,7 +137,7 @@
               <i data-lucide="euro" class="w-5 h-5 text-indigo-600"></i>
             </div>
             <div id="dash-liq-eur" class="text-2xl sm:text-3xl font-black text-slate-900 tabular-nums">0.00 <span class="text-sm font-bold text-slate-500">EUR</span></div>
-            <p class="text-xs text-slate-500 mt-1">مجموع محافظ اليورو (مثل wise ammar)</p>
+            <p class="text-xs text-slate-500 mt-1">مجموع محافظ اليورو</p>
           </div>
 
           <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
@@ -174,7 +150,6 @@
           </div>
         </div>
 
-        <!-- FX & AliExpress Profit Summary + Quick Actions -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
           <div class="lg:col-span-7 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
             <div class="flex items-center justify-between">
@@ -196,15 +171,13 @@
               </div>
             </div>
 
-            <div id="dash-fx-log" class="space-y-2 max-h-48 overflow-y-auto text-xs">
-              <p class="text-slate-400 text-center py-6">لا توجد عمليات تحويل عملات أو أليكسبراس مسجلة بعد.</p>
-            </div>
+            <div id="dash-fx-log" class="space-y-2 max-h-48 overflow-y-auto text-xs"></div>
           </div>
 
           <div class="lg:col-span-5 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
             <div>
-              <h3 class="text-base font-extrabold text-slate-800 mb-3">أرصدة الحسابات</h3>
-              <div id="dash-accounts-mini" class="grid grid-cols-2 gap-2.5 max-h-56 overflow-y-auto"></div>
+              <h3 class="text-base font-extrabold text-slate-800 mb-3">أرصدة الحسابات النشطة</h3>
+              <div id="dash-accounts-mini" class="grid grid-cols-2 gap-2.5 max-h-64 overflow-y-auto"></div>
             </div>
             <button onclick="openModal()" class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-sm flex items-center justify-center gap-2 transition active:scale-95">
               <i data-lucide="plus-circle" class="w-4 h-4"></i>
@@ -219,9 +192,9 @@
         <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div class="sm:col-span-2 relative">
             <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2"></i>
-            <input type="text" id="tx-search" oninput="renderTransactions()" placeholder="بحث بالبيان، اسم الشخص، أو الحساب..." class="w-full pr-9 pl-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <input type="text" id="tx-search" oninput="renderAll()" placeholder="بحث بالبيان، اسم الشخص، أو الحساب..." class="w-full pr-9 pl-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
           </div>
-          <select id="tx-filter-type" onchange="renderTransactions()" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none">
+          <select id="tx-filter-type" onchange="renderAll()" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none">
             <option value="">كل الأنواع</option>
             <option value="تحويل">تحويل</option>
             <option value="إقراض">إقراض</option>
@@ -257,7 +230,7 @@
 
         <div id="tx-empty" class="hidden py-12 text-center text-slate-400 bg-white rounded-2xl border border-slate-200">
           <i data-lucide="inbox" class="w-10 h-10 mx-auto mb-2 opacity-50"></i>
-          <p class="font-bold">لا توجد معاملات مسجلة بعد. ابدأ بإضافة أول معاملة أو مزامنة Google Sheets.</p>
+          <p class="font-bold">لا توجد معاملات مطابقة</p>
         </div>
       </section>
 
@@ -269,20 +242,14 @@
             إضافة / تحديث بيانات شخص (للتذكيرات بالبريد الإلكتروني)
           </h3>
           <form onsubmit="savePersonContact(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3">
-            <input type="text" id="p-name" list="people-datalist" required placeholder="اسم الشخص (مثال: ديدو)" class="px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl">
-            <input type="email" id="p-email" placeholder="البريد الإلكتروني (اختياري)" class="px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl">
-            <input type="text" id="p-phone" placeholder="رقم الهاتف (اختياري)" class="px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl">
-            <button type="submit" class="py-2 px-4 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-sm transition">
-              حفظ الشخص
-            </button>
+            <input type="text" id="p-name" list="people-datalist" required placeholder="اسم الشخص" class="px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl">
+            <input type="email" id="p-email" placeholder="البريد الإلكتروني" class="px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl">
+            <input type="text" id="p-phone" placeholder="رقم الهاتف" class="px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl">
+            <button type="submit" class="py-2 px-4 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-sm transition">حفظ الشخص</button>
           </form>
         </div>
 
         <div id="people-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
-        <div id="people-empty" class="hidden py-12 text-center text-slate-400 bg-white rounded-2xl border border-slate-200">
-          <i data-lucide="users" class="w-10 h-10 mx-auto mb-2 opacity-50"></i>
-          <p class="font-bold">لا توجد أرصدة أشخاص أو أسماء مسجلة بعد</p>
-        </div>
       </section>
 
       <!-- TAB 4: REMINDERS -->
@@ -296,40 +263,34 @@
         </div>
 
         <div id="reminders-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-        <div id="reminders-empty" class="hidden py-12 text-center text-slate-400 bg-white rounded-2xl border border-slate-200">
-          <i data-lucide="bell-off" class="w-10 h-10 mx-auto mb-2 opacity-50"></i>
-          <p class="font-bold">لا توجد تذكيرات مسجلة حالياً. حدد "تاريخ الاستحقاق" عند إضافة إقراض أو اقتراض.</p>
-        </div>
       </section>
 
       <!-- TAB 5: ACCOUNTS & SYNC -->
       <section id="tab-accounts" class="hidden fade-in space-y-6">
-        <!-- Web App URL & Sync -->
         <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3">
           <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
             <i data-lucide="link" class="w-5 h-5 text-indigo-600"></i>
             ربط Google Apps Script Web App
           </h3>
           <div class="flex flex-col sm:flex-row gap-2">
-            <input type="url" id="webapp-url-input" dir="ltr" class="flex-1 px-3 py-2 text-xs font-mono bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <input type="url" id="webapp-url-input" dir="ltr" class="flex-1 px-3 py-2 text-xs font-mono bg-slate-50 border border-slate-200 rounded-xl">
             <button onclick="saveWebAppUrl()" class="px-4 py-2 bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold rounded-xl transition">حفظ الرابط</button>
             <button onclick="syncFromSheet()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl transition">سحب من الشيت</button>
           </div>
           <div class="flex flex-wrap gap-2 pt-1">
             <button onclick="exportCSV()" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-lg">تصدير CSV</button>
             <button onclick="exportJSON()" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-lg">نسخة احتياطية JSON</button>
-            <button onclick="clearLocalData()" class="px-3 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold rounded-lg mr-auto">تفريغ البيانات المحلية</button>
+            <button onclick="clearLocalData()" class="px-3 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold rounded-lg mr-auto">تفريغ الكاش المحلي</button>
           </div>
         </div>
 
-        <!-- Add Account -->
         <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3">
           <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
             <i data-lucide="plus-square" class="w-5 h-5 text-indigo-600"></i>
             إضافة حساب جديد
           </h3>
           <form onsubmit="addAccount(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3">
-            <input type="text" id="acc-name" required placeholder="اسم الحساب (مثال: BaridiMob)" class="sm:col-span-2 px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl">
+            <input type="text" id="acc-name" required placeholder="اسم الحساب" class="sm:col-span-2 px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl">
             <select id="acc-cat" class="px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl">
               <option value="wallet">محفظة / حساب جاري (wallet)</option>
               <option value="cash">صندوق نقدي (cash)</option>
@@ -350,18 +311,15 @@
           </form>
         </div>
 
-        <!-- Accounts List -->
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-          <div class="p-4 border-b border-slate-100 font-extrabold text-slate-800">الحسابات الحالية</div>
+          <div class="p-4 border-b border-slate-100 font-extrabold text-slate-800">أرصدة جميع الحسابات (حسب العملة)</div>
           <div class="overflow-x-auto">
             <table class="w-full text-sm text-right">
               <thead class="bg-slate-50 text-slate-600 font-bold border-b border-slate-200">
                 <tr>
-                  <th class="py-3 px-4">الاسم</th>
-                  <th class="py-3 px-4">الفئة</th>
+                  <th class="py-3 px-4">الحساب</th>
                   <th class="py-3 px-4">العملة</th>
-                  <th class="py-3 px-4">الرصيد</th>
-                  <th class="py-3 px-4 text-center">حذف</th>
+                  <th class="py-3 px-4">الرصيد الصافي</th>
                 </tr>
               </thead>
               <tbody id="accounts-table-rows" class="divide-y divide-slate-100"></tbody>
@@ -375,40 +333,38 @@
 
   <!-- Mobile Bottom Nav -->
   <nav class="lg:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 z-30 flex items-center justify-around py-1.5 px-1 shadow-[0_-4px_12px_rgba(0,0,0,0.05)]">
-    <button onclick="switchTab('dashboard')" id="mob-nav-dashboard" class="mob-nav-btn flex flex-col items-center gap-0.5 p-2 text-slate-500 mob-nav-active">
+    <button onclick="switchTab('dashboard')" id="mob-nav-dashboard" class="flex flex-col items-center gap-0.5 p-2 text-slate-500 mob-nav-active">
       <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
       <span class="text-[10px] font-bold">الرئيسية</span>
     </button>
-    <button onclick="switchTab('transactions')" id="mob-nav-transactions" class="mob-nav-btn flex flex-col items-center gap-0.5 p-2 text-slate-500">
+    <button onclick="switchTab('transactions')" id="mob-nav-transactions" class="flex flex-col items-center gap-0.5 p-2 text-slate-500">
       <i data-lucide="arrow-left-right" class="w-5 h-5"></i>
       <span class="text-[10px] font-bold">المعاملات</span>
     </button>
     <button onclick="openModal()" class="w-12 h-12 -mt-6 rounded-full bg-indigo-600 text-white shadow-lg shadow-indigo-300 flex items-center justify-center active:scale-95 transition">
       <i data-lucide="plus" class="w-6 h-6"></i>
     </button>
-    <button onclick="switchTab('people')" id="mob-nav-people" class="mob-nav-btn flex flex-col items-center gap-0.5 p-2 text-slate-500">
+    <button onclick="switchTab('people')" id="mob-nav-people" class="flex flex-col items-center gap-0.5 p-2 text-slate-500">
       <i data-lucide="users" class="w-5 h-5"></i>
       <span class="text-[10px] font-bold">الأشخاص</span>
     </button>
-    <button onclick="switchTab('reminders')" id="mob-nav-reminders" class="mob-nav-btn flex flex-col items-center gap-0.5 p-2 text-slate-500">
+    <button onclick="switchTab('reminders')" id="mob-nav-reminders" class="flex flex-col items-center gap-0.5 p-2 text-slate-500">
       <i data-lucide="bell-ring" class="w-5 h-5"></i>
       <span class="text-[10px] font-bold">التذكيرات</span>
     </button>
   </nav>
 
-  <!-- ADD / EDIT TRANSACTION MODAL -->
+  <!-- ADD TRANSACTION MODAL -->
   <div id="tx-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl shadow-2xl max-h-[92vh] overflow-y-auto fade-in">
       <div class="sticky top-0 bg-white border-b border-slate-100 px-5 py-4 flex items-center justify-between z-10">
-        <h3 id="tx-modal-title" class="text-lg font-extrabold text-slate-900">معاملة مالية جديدة</h3>
+        <h3 class="text-lg font-extrabold text-slate-900">معاملة مالية جديدة</h3>
         <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
 
       <form id="tx-form" onsubmit="saveTransaction(event)" class="p-5 space-y-4">
-        <input type="hidden" id="tx-edit-id">
-
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">التاريخ</label>
@@ -416,7 +372,7 @@
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">نوع المعاملة</label>
-            <select id="tx-type" onchange="onTypeOrAccChange()" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl font-bold">
+            <select id="tx-type" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl font-bold">
               <option value="تحويل">تحويل</option>
               <option value="إقراض">إقراض</option>
               <option value="اقتراض">اقتراض</option>
@@ -429,7 +385,6 @@
           </div>
         </div>
 
-        <!-- SENT -->
         <div class="p-3.5 rounded-xl bg-rose-50/60 border border-rose-100 space-y-2">
           <div class="text-xs font-extrabold text-rose-700">المرسل (من حساب)</div>
           <div class="grid grid-cols-12 gap-2">
@@ -439,11 +394,10 @@
               <option value="EUR">EUR</option>
               <option value="USD">USD</option>
             </select>
-            <select id="tx-sent-acc" onchange="onTypeOrAccChange()" class="col-span-4 px-2 py-2 text-xs bg-white border border-rose-200 rounded-lg"></select>
+            <select id="tx-sent-acc" class="col-span-4 px-2 py-2 text-xs bg-white border border-rose-200 rounded-lg"></select>
           </div>
         </div>
 
-        <!-- RECEIVED -->
         <div class="p-3.5 rounded-xl bg-emerald-50/60 border border-emerald-100 space-y-2">
           <div class="text-xs font-extrabold text-emerald-700">المستلم (إلى حساب)</div>
           <div class="grid grid-cols-12 gap-2">
@@ -453,11 +407,10 @@
               <option value="EUR">EUR</option>
               <option value="USD">USD</option>
             </select>
-            <select id="tx-rec-acc" onchange="onTypeOrAccChange()" class="col-span-4 px-2 py-2 text-xs bg-white border border-emerald-200 rounded-lg"></select>
+            <select id="tx-rec-acc" class="col-span-4 px-2 py-2 text-xs bg-white border border-emerald-200 rounded-lg"></select>
           </div>
         </div>
 
-        <!-- PERSON -->
         <div class="p-3 rounded-xl bg-indigo-50/70 border border-indigo-200 space-y-1.5">
           <label class="block text-xs font-extrabold text-indigo-800">الشخص / الجهة</label>
           <input type="text" id="tx-person" list="people-datalist" placeholder="اكتب أو اختر اسم الشخص..." class="w-full px-3 py-2 text-sm bg-white border border-indigo-200 rounded-lg">
@@ -469,12 +422,8 @@
           <input type="text" id="tx-desc" required placeholder="مثال: تحويل، طلب أليكسبراس، سلفية..." class="w-full px-3 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl">
         </div>
 
-        <!-- REMINDER / DUE DATE -->
-        <div id="reminder-fields-box" class="p-3.5 rounded-xl bg-amber-50/80 border border-amber-200 space-y-2.5">
-          <div class="text-xs font-extrabold text-amber-900 flex items-center gap-1.5">
-            <i data-lucide="bell-ring" class="w-4 h-4"></i>
-            <span>جدولة التذكير عبر البريد الإلكتروني (اختياري)</span>
-          </div>
+        <div class="p-3.5 rounded-xl bg-amber-50/80 border border-amber-200 space-y-2.5">
+          <div class="text-xs font-extrabold text-amber-900">جدولة التذكير عبر البريد الإلكتروني (اختياري)</div>
           <div class="grid grid-cols-2 gap-2.5">
             <div>
               <label class="block text-[11px] font-bold text-amber-800 mb-1">تاريخ الاستحقاق (DueDate)</label>
@@ -487,52 +436,20 @@
           </div>
         </div>
 
-        <!-- SHARED / CAR EXPENSE TOGGLE -->
-        <div class="p-3 rounded-xl bg-slate-100 border border-slate-200 space-y-2">
-          <label class="flex items-center gap-2 cursor-pointer select-none">
-            <input type="checkbox" id="tx-shared-toggle" onchange="document.getElementById('tx-shared-extra').classList.toggle('hidden', !this.checked)" class="w-4 h-4 text-indigo-600 rounded">
-            <span class="text-xs font-extrabold text-slate-800">مصروف مشترك / سيارة (إثبات دين على شريك)</span>
-          </label>
-          <div id="tx-shared-extra" class="hidden grid grid-cols-2 gap-2 pt-1">
-            <input type="text" id="tx-partner-name" list="people-datalist" placeholder="اسم الشريك (مثال: ديدو)" class="px-2.5 py-1.5 text-xs bg-white border border-slate-300 rounded-lg">
-            <select id="tx-partner-ratio" class="px-2.5 py-1.5 text-xs bg-white border border-slate-300 rounded-lg">
-              <option value="1">كامل المبلغ عليه</option>
-              <option value="0.5">النصف (50%)</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">عمولة / اقتطاع</label>
-            <input type="number" step="0.01" id="tx-fee" value="0" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl tabular-nums">
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">معاينة تكلفة / ربح FIFO</label>
-            <div id="tx-fifo-preview" class="px-3 py-2 text-xs font-bold bg-slate-100 border border-slate-200 rounded-xl text-slate-700 tabular-nums">يُحسب تلقائياً</div>
-          </div>
-        </div>
-
         <div class="pt-2 flex gap-2">
-          <button type="submit" class="flex-1 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-md transition active:scale-95">
-            حفظ ومزامنة
-          </button>
-          <button type="button" onclick="closeModal()" class="py-3 px-5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl transition">
-            إلغاء
-          </button>
+          <button type="submit" class="flex-1 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-md transition active:scale-95">حفظ ومزامنة</button>
+          <button type="button" onclick="closeModal()" class="py-3 px-5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl transition">إلغاء</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- POSTPONE REMINDER MODAL -->
+  <!-- POSTPONE MODAL -->
   <div id="postpone-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-sm rounded-2xl shadow-2xl p-5 space-y-4 fade-in">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
         <h3 class="text-base font-extrabold text-slate-900">تأجيل موعد التذكير</h3>
-        <button onclick="closePostponeModal()" class="w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
+        <button onclick="closePostponeModal()" class="w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
       <form onsubmit="confirmPostponeReminder(event)" class="space-y-3">
         <input type="hidden" id="postpone-rem-id">
@@ -562,11 +479,11 @@
   <script>
     const DEFAULT_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbxLayOjhp9qQyelqRjacSpT1f-21UUpQMUDazAxV7OYjOX3CLZzeks9jqsO9Yn8CaR6/exec";
     const STORAGE_KEYS = {
-      TX: "mali_live_tx_v1",
-      ACC: "mali_live_acc_v1",
-      PEOPLE: "mali_live_people_v1",
-      REM: "mali_live_rem_v1",
-      URL: "mali_live_webapp_url_v1"
+      TX: "mali_v2_tx",
+      ACC: "mali_v2_acc",
+      PEOPLE: "mali_v2_people",
+      REM: "mali_v2_rem",
+      URL: "mali_v2_url"
     };
 
     const DEFAULT_ACCOUNTS = [
@@ -579,38 +496,35 @@
       { Name: "إقراض", Category: "debt", DefaultCur: "DA" },
       { Name: "إقتراض", Category: "debt", DefaultCur: "DA" },
       { Name: "أمانات", Category: "debt", DefaultCur: "DA" },
-      { Name: "saxo", Category: "asset", DefaultCur: "DA" },
-      { Name: "مصاريف عائلية", Category: "expense", DefaultCur: "DA" },
-      { Name: "خدمات الهاتف والأنترنت", Category: "expense", DefaultCur: "DA" },
-      { Name: "عمولات بريد الجزائر", Category: "expense", DefaultCur: "DA" }
+      { Name: "saxo", Category: "asset", DefaultCur: "DA" }
     ];
 
     let state = {
       transactions: [],
-      accounts: [],
+      accounts: [...DEFAULT_ACCOUNTS],
       peopleContacts: [],
       reminders: [],
       webAppUrl: DEFAULT_WEBAPP_URL
     };
 
+    function formatDateClean(val) {
+      if (!val) return "";
+      const s = String(val).trim();
+      if (/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0, 10);
+      const d = new Date(s);
+      if (!isNaN(d.getTime())) return d.toISOString().slice(0, 10);
+      return s;
+    }
+
     function initApp() {
       state.webAppUrl = localStorage.getItem(STORAGE_KEYS.URL) || DEFAULT_WEBAPP_URL;
       document.getElementById("webapp-url-input").value = state.webAppUrl;
-
-      const savedAcc = localStorage.getItem(STORAGE_KEYS.ACC);
-      state.accounts = savedAcc ? JSON.parse(savedAcc) : [...DEFAULT_ACCOUNTS];
-
-      const savedTx = localStorage.getItem(STORAGE_KEYS.TX);
-      state.transactions = savedTx ? JSON.parse(savedTx) : [];
-
-      const savedPeople = localStorage.getItem(STORAGE_KEYS.PEOPLE);
-      state.peopleContacts = savedPeople ? JSON.parse(savedPeople) : [];
-
-      const savedRem = localStorage.getItem(STORAGE_KEYS.REM);
-      state.reminders = savedRem ? JSON.parse(savedRem) : [];
-
-      persistLocal();
+      state.accounts = JSON.parse(localStorage.getItem(STORAGE_KEYS.ACC) || "null") || [...DEFAULT_ACCOUNTS];
+      state.transactions = JSON.parse(localStorage.getItem(STORAGE_KEYS.TX) || "[]");
+      state.peopleContacts = JSON.parse(localStorage.getItem(STORAGE_KEYS.PEOPLE) || "[]");
+      state.reminders = JSON.parse(localStorage.getItem(STORAGE_KEYS.REM) || "[]");
       renderAll();
+      syncFromSheet();
     }
 
     function persistLocal() {
@@ -625,15 +539,14 @@
       const el = document.getElementById("toast");
       document.getElementById("toast-msg").textContent = msg;
       el.classList.remove("hidden");
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => el.classList.add("hidden"), 2800);
+      clearTimeout(window._t);
+      window._t = setTimeout(() => el.classList.add("hidden"), 2800);
     }
 
     function fmt(n) {
       return Number(n || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     }
 
-    // --- FIFO + FX/AliExpress + People Engine ---
     function runMaliSmartEngine(transactions) {
       const balances = {};
       const fifoWallets = {};
@@ -644,32 +557,36 @@
 
       const addBal = (acc, cur, delta) => {
         if (!acc || !cur) return;
-        const k = `${acc}|${cur}`;
+        const k = `${acc.trim()}|${cur.trim()}`;
         balances[k] = (balances[k] || 0) + delta;
       };
 
       const getWallet = (acc, cur) => {
-        const k = `${acc}|${cur}`;
+        const k = `${acc.trim()}|${cur.trim()}`;
         if (!fifoWallets[k]) fifoWallets[k] = [];
         return fifoWallets[k];
       };
 
       const getPerson = (name, cur) => {
         if (!name) return null;
-        if (!peopleMap[name]) peopleMap[name] = {};
-        const c = cur || "DA";
-        if (!peopleMap[name][c]) peopleMap[name][c] = { lent: 0, borrowed: 0, trust: 0 };
-        return peopleMap[name][c];
+        const pName = name.trim();
+        if (!peopleMap[pName]) peopleMap[pName] = {};
+        const c = (cur || "DA").trim();
+        if (!peopleMap[pName][c]) peopleMap[pName][c] = { lent: 0, borrowed: 0, trust: 0 };
+        return peopleMap[pName][c];
       };
 
       const enrichedTx = transactions.map(tx => {
-        const sentAmt = Number(tx.sentAmt) || 0;
-        const recAmt = Number(tx.recAmt) || 0;
-        const sentCur = tx.sentCur || "DA";
-        const recCur = tx.recCur || "DA";
-        const sentAcc = (tx.sentAcc || "").trim();
-        const recAcc = (tx.recAcc || "").trim();
-        const person = (tx.person || "").trim();
+        const sentAmt = Number(tx.SentAmt ?? tx.sentAmt) || 0;
+        const recAmt = Number(tx.RecAmt ?? tx.recAmt) || 0;
+        const sentCur = String(tx.SentCur ?? tx.sentCur ?? "DA").trim() || "DA";
+        const recCur = String(tx.RecCur ?? tx.recCur ?? "DA").trim() || "DA";
+        const sentAcc = String(tx.SentAcc ?? tx.sentAcc ?? "").trim();
+        const recAcc = String(tx.RecAcc ?? tx.recAcc ?? "").trim();
+        const person = String(tx.Person ?? tx.person ?? "").trim();
+        const desc = String(tx.Desc ?? tx.desc ?? "").trim();
+        const type = String(tx.Type ?? tx.type ?? "تحويل").trim();
+        const date = formatDateClean(tx.Date ?? tx.date);
 
         let costTransferredDA = 0;
         let fxGainDA = null;
@@ -697,7 +614,7 @@
           const pSent = getPerson(person, sentCur);
           if (pSent) {
             if (sentAcc === "إقراض") pSent.lent -= sentAmt;
-            if (sentAcc === "إقتراض") pSent.borrowed -= sentAmt;
+            if (sentAcc === "إقتراض" || sentAcc === "اقتراض") pSent.borrowed -= sentAmt;
             if (sentAcc === "أمانات") pSent.trust -= sentAmt;
           }
         }
@@ -717,23 +634,14 @@
             newLotCostDA = sentCur === "DA" ? sentAmt : costTransferredDA;
           }
 
-          wallet.push({
-            amount: recAmt,
-            remaining: recAmt,
-            costDA: newLotCostDA
-          });
+          wallet.push({ amount: recAmt, remaining: recAmt, costDA: newLotCostDA });
 
-          const isTradeOrFx = fxGainDA !== null || recAcc === "منتجات AliExpress" || sentAcc === "منتجات AliExpress" || (sentCur !== recCur && sentAmt > 0);
           if (recAcc === "منتجات AliExpress" && newLotCostDA > 0) {
             totalTradeCostDA += newLotCostDA;
           }
-          if (isTradeOrFx) {
+          if (fxGainDA !== null || recAcc === "منتجات AliExpress" || sentAcc === "منتجات AliExpress" || (sentCur !== recCur && sentAmt > 0)) {
             fxAndTradeLog.push({
-              date: tx.date,
-              desc: tx.desc,
-              person,
-              sentAmt, sentCur, sentAcc,
-              recAmt, recCur, recAcc,
+              date, desc, person, sentAmt, sentCur, sentAcc, recAmt, recCur, recAcc,
               costDA: Number((recCur === "DA" ? costTransferredDA : newLotCostDA).toFixed(2)),
               fxGainDA
             });
@@ -742,60 +650,59 @@
           const pRec = getPerson(person, recCur);
           if (pRec) {
             if (recAcc === "إقراض") pRec.lent += recAmt;
-            if (recAcc === "إقتراض") pRec.borrowed += recAmt;
+            if (recAcc === "إقتراض" || recAcc === "اقتراض") pRec.borrowed += recAmt;
             if (recAcc === "أمانات") pRec.trust += recAmt;
           }
         }
 
         return {
           ...tx,
+          ID: tx.ID || tx.id || "",
+          Date: date,
+          Type: type,
+          Desc: desc,
+          Person: person,
+          SentAmt: sentAmt,
+          SentCur: sentCur,
+          SentAcc: sentAcc,
+          RecAmt: recAmt,
+          RecCur: recCur,
+          RecAcc: recAcc,
           costDA: Number((recCur === "DA" ? costTransferredDA : newLotCostDA).toFixed(2)),
           fxGainDA
         };
       });
 
-      return {
-        balances,
-        peopleMap,
-        fxAndTradeLog,
-        totalFxGainDA,
-        totalTradeCostDA,
-        enrichedTx
-      };
+      return { balances, peopleMap, fxAndTradeLog, totalFxGainDA, totalTradeCostDA, enrichedTx };
     }
 
-    // --- Google Sheets Sync (GET + POST) ---
     async function syncFromSheet() {
       const url = (state.webAppUrl || "").trim();
-      if (!url) return showToast("يرجى إدخال رابط Web App أولاً");
-
+      if (!url) return showToast("يرجى إدخال رابط Web App");
       const sub = document.getElementById("sync-status-sub");
-      sub.textContent = "جاري المزامنة مع Google Sheets...";
-
+      sub.textContent = "جاري السحب من Google Sheets...";
       try {
-        const res = await fetch(url, { method: "GET" });
+        const res = await fetch(url);
         const data = await res.json();
-
         if (Array.isArray(data.accounts) && data.accounts.length > 0) {
-          state.accounts = data.accounts.filter(a => a.Name);
+          state.accounts = data.accounts.filter(a => a && a.Name);
         }
         if (Array.isArray(data.transactions)) {
-          state.transactions = data.transactions.filter(t => t.ID || t.Desc || t.SentAmt || t.RecAmt);
+          state.transactions = data.transactions.filter(t => t && (t.ID || t.Desc || Number(t.SentAmt) || Number(t.RecAmt)));
         }
         if (Array.isArray(data.people)) {
-          state.peopleContacts = data.people.filter(p => p.Name);
+          state.peopleContacts = data.people.filter(p => p && p.Name);
         }
         if (Array.isArray(data.reminders)) {
-          state.reminders = data.reminders.filter(r => r.ID || r.Person);
+          state.reminders = data.reminders.filter(r => r && (r.ID || r.Person));
         }
-
         persistLocal();
         renderAll();
-        sub.textContent = "تمت المزامنة بنجاح مع Google Sheets";
-        showToast("تمت المزامنة مع Google Sheets");
-      } catch (err) {
-        sub.textContent = "وضع محلي نشط (تحقق من صلاحيات النشر Anyone في Apps Script)";
-        showToast("تعذر الجلب المباشر؛ البيانات المحلية محفوظة");
+        sub.textContent = `تمت المزامنة: ${state.transactions.length} معاملة`;
+        showToast(`تمت مزامنة ${state.transactions.length} معاملة`);
+      } catch (e) {
+        sub.textContent = "تعذر الجلب المباشر — تحقق من صلاحية النشر Anyone";
+        showToast("تعذر الجلب من Google Sheets");
       }
     }
 
@@ -803,18 +710,10 @@
       const url = (state.webAppUrl || "").trim();
       if (!url) return;
       try {
-        await fetch(url, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        });
-      } catch (e) {
-        console.warn("POST sync queued locally:", e);
-      }
+        await fetch(url, { method: "POST", mode: "no-cors", body: JSON.stringify(payload) });
+      } catch (e) {}
     }
 
-    // --- Rendering ---
     function renderAll() {
       const engine = runMaliSmartEngine(state.transactions);
       populateSelectsAndDatalist();
@@ -827,29 +726,32 @@
     }
 
     function populateSelectsAndDatalist() {
-      const accOptions = state.accounts.map(a => `<option value="${a.Name}">${a.Name}</option>`).join("");
-      document.getElementById("tx-sent-acc").innerHTML = accOptions;
-      document.getElementById("tx-rec-acc").innerHTML = accOptions;
+      const accNames = new Set(state.accounts.map(a => a.Name));
+      state.transactions.forEach(t => {
+        if (t.SentAcc) accNames.add(String(t.SentAcc).trim());
+        if (t.RecAcc) accNames.add(String(t.RecAcc).trim());
+      });
+      const opts = Array.from(accNames).map(n => `<option value="${n}">${n}</option>`).join("");
+      document.getElementById("tx-sent-acc").innerHTML = opts;
+      document.getElementById("tx-rec-acc").innerHTML = opts;
 
-      const names = new Set();
-      state.peopleContacts.forEach(p => p.Name && names.add(p.Name.trim()));
-      state.transactions.forEach(t => t.person && names.add(String(t.person).trim()));
-      state.reminders.forEach(r => r.Person && names.add(String(r.Person).trim()));
-
-      document.getElementById("people-datalist").innerHTML = Array.from(names)
+      const pNames = new Set();
+      state.peopleContacts.forEach(p => p.Name && pNames.add(String(p.Name).trim()));
+      state.transactions.forEach(t => t.Person && pNames.add(String(t.Person).trim()));
+      state.reminders.forEach(r => r.Person && pNames.add(String(r.Person).trim()));
+      document.getElementById("people-datalist").innerHTML = Array.from(pNames)
         .sort((a, b) => a.localeCompare(b, "ar"))
         .map(n => `<option value="${n}">`)
         .join("");
     }
 
     function renderDashboard(engine) {
+      const liqAccs = state.accounts.filter(a => a.Category === "wallet" || a.Category === "cash");
       let liqDA = 0, liqEUR = 0, liqUSD = 0;
-      state.accounts.forEach(acc => {
-        if (acc.Category === "wallet" || acc.Category === "cash") {
-          liqDA += engine.balances[`${acc.Name}|DA`] || 0;
-          liqEUR += engine.balances[`${acc.Name}|EUR`] || 0;
-          liqUSD += engine.balances[`${acc.Name}|USD`] || 0;
-        }
+      liqAccs.forEach(acc => {
+        liqDA += engine.balances[`${acc.Name}|DA`] || 0;
+        liqEUR += engine.balances[`${acc.Name}|EUR`] || 0;
+        liqUSD += engine.balances[`${acc.Name}|USD`] || 0;
       });
 
       document.getElementById("dash-liq-da").innerHTML = `${fmt(liqDA)} <span class="text-sm font-bold text-slate-500">DA</span>`;
@@ -859,14 +761,13 @@
       const fxEl = document.getElementById("dash-fx-gain");
       fxEl.innerHTML = `${engine.totalFxGainDA >= 0 ? "+" : ""}${fmt(engine.totalFxGainDA)} <span class="text-xs font-bold">DA</span>`;
       fxEl.className = `text-xl font-black mt-1 tabular-nums ${engine.totalFxGainDA > 0 ? "text-emerald-600" : (engine.totalFxGainDA < 0 ? "text-rose-600" : "text-slate-900")}`;
-
       document.getElementById("dash-trade-cost").innerHTML = `${fmt(engine.totalTradeCostDA)} <span class="text-xs font-bold">DA</span>`;
 
-      const logContainer = document.getElementById("dash-fx-log");
+      const logEl = document.getElementById("dash-fx-log");
       if (engine.fxAndTradeLog.length === 0) {
-        logContainer.innerHTML = `<p class="text-slate-400 text-center py-6">لا توجد عمليات تحويل عملات أو أليكسبراس مسجلة بعد.</p>`;
+        logEl.innerHTML = `<p class="text-slate-400 text-center py-6">لا توجد عمليات تحويل عملات أو أليكسبراس بعد.</p>`;
       } else {
-        logContainer.innerHTML = engine.fxAndTradeLog.slice().reverse().slice(0, 8).map(item => `
+        logEl.innerHTML = engine.fxAndTradeLog.slice().reverse().slice(0, 8).map(item => `
           <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between gap-2">
             <div class="min-w-0">
               <div class="font-bold text-slate-800 truncate">${item.desc || item.recAcc} ${item.person ? `• <span class="text-indigo-600">${item.person}</span>` : ""}</div>
@@ -880,59 +781,50 @@
         `).join("");
       }
 
-      document.getElementById("dash-accounts-mini").innerHTML = state.accounts.slice(0, 8).map(acc => {
-        const val = engine.balances[`${acc.Name}|${acc.DefaultCur}`] || 0;
-        return `
-          <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
-            <div class="text-[11px] font-bold text-slate-500 truncate">${acc.Name}</div>
-            <div class="text-xs font-black mt-0.5 tabular-nums ${val < 0 ? "text-rose-600" : "text-slate-900"}">${fmt(val)} <span class="text-[10px] text-slate-400">${acc.DefaultCur}</span></div>
-          </div>
-        `;
-      }).join("");
+      const balEntries = Object.entries(engine.balances).filter(([_, v]) => Math.abs(v) > 0.001);
+      document.getElementById("dash-accounts-mini").innerHTML = balEntries.length
+        ? balEntries.map(([k, v]) => {
+            const [acc, cur] = k.split("|");
+            return `
+              <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                <div class="text-[11px] font-bold text-slate-500 truncate">${acc}</div>
+                <div class="text-xs font-black mt-0.5 tabular-nums ${v < 0 ? "text-rose-600" : "text-slate-900"}">${fmt(v)} <span class="text-[10px] text-slate-400">${cur}</span></div>
+              </div>
+            `;
+          }).join("")
+        : `<p class="col-span-2 text-xs text-slate-400 text-center py-6">لا توجد أرصدة غير صفرية بعد</p>`;
 
       const activeRems = state.reminders.filter(r => r.Status === "ACTIVE");
       document.getElementById("sidebar-rem-badge").textContent = activeRems.length;
-      const alertBox = document.getElementById("dash-reminders-alert");
+      document.getElementById("dash-reminders-alert").classList.toggle("hidden", activeRems.length === 0);
       if (activeRems.length > 0) {
-        alertBox.classList.remove("hidden");
         document.getElementById("dash-rem-title").textContent = `لديك ${activeRems.length} تذكير نشط لمواعيد السداد`;
-      } else {
-        alertBox.classList.add("hidden");
       }
     }
 
     function renderTransactions(enrichedTx) {
       const q = (document.getElementById("tx-search").value || "").trim().toLowerCase();
       const typeFilter = document.getElementById("tx-filter-type").value;
-
-      const list = enrichedTx.filter(t => {
-        if (typeFilter && t.type !== typeFilter) return false;
-        if (q && !`${t.desc || ""} ${t.person || ""} ${t.sentAcc || ""} ${t.recAcc || ""}`.toLowerCase().includes(q)) return false;
+      const list = (enrichedTx || []).filter(t => {
+        if (typeFilter && t.Type !== typeFilter) return false;
+        if (q && !`${t.Desc || ""} ${t.Person || ""} ${t.SentAcc || ""} ${t.RecAcc || ""}`.toLowerCase().includes(q)) return false;
         return true;
       }).slice().reverse();
 
       const tbody = document.getElementById("tx-table-rows");
       const mob = document.getElementById("tx-mobile-cards");
-      const empty = document.getElementById("tx-empty");
-
-      if (list.length === 0) {
-        tbody.innerHTML = "";
-        mob.innerHTML = "";
-        empty.classList.remove("hidden");
-        return;
-      }
-      empty.classList.add("hidden");
+      document.getElementById("tx-empty").classList.toggle("hidden", list.length > 0);
 
       tbody.innerHTML = list.map(t => `
         <tr class="hover:bg-slate-50">
-          <td class="py-3 px-4 text-xs text-slate-500 tabular-nums">${t.date || "—"}</td>
-          <td class="py-3 px-4"><span class="px-2 py-0.5 text-xs font-bold rounded-full bg-indigo-50 text-indigo-700">${t.type || "تحويل"}</span></td>
+          <td class="py-3 px-4 text-xs text-slate-500 tabular-nums">${t.Date || "—"}</td>
+          <td class="py-3 px-4"><span class="px-2 py-0.5 text-xs font-bold rounded-full bg-indigo-50 text-indigo-700">${t.Type}</span></td>
           <td class="py-3 px-4">
-            <div class="font-bold text-slate-900">${t.desc || ""}</div>
-            ${t.person ? `<div class="text-xs font-bold text-indigo-600">${t.person}</div>` : ""}
+            <div class="font-bold text-slate-900">${t.Desc}</div>
+            ${t.Person ? `<div class="text-xs font-bold text-indigo-600">${t.Person}</div>` : ""}
           </td>
-          <td class="py-3 px-4 text-xs tabular-nums"><span class="font-bold">${fmt(t.sentAmt)} ${t.sentCur}</span> <span class="text-slate-400">(${t.sentAcc})</span></td>
-          <td class="py-3 px-4 text-xs tabular-nums"><span class="font-bold">${fmt(t.recAmt)} ${t.recCur}</span> <span class="text-slate-400">(${t.recAcc})</span></td>
+          <td class="py-3 px-4 text-xs tabular-nums"><span class="font-bold">${fmt(t.SentAmt)} ${t.SentCur}</span> <span class="text-slate-400">(${t.SentAcc})</span></td>
+          <td class="py-3 px-4 text-xs tabular-nums"><span class="font-bold">${fmt(t.RecAmt)} ${t.RecCur}</span> <span class="text-slate-400">(${t.RecAcc})</span></td>
           <td class="py-3 px-4 text-xs tabular-nums font-bold">
             ${fmt(t.costDA)} DA
             ${t.fxGainDA !== null ? `<div class="text-[11px] ${t.fxGainDA >= 0 ? "text-emerald-600" : "text-rose-600"}">فرق: ${t.fxGainDA >= 0 ? "+" : ""}${fmt(t.fxGainDA)}</div>` : ""}
@@ -947,17 +839,17 @@
         <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-2">
           <div class="flex items-start justify-between gap-2">
             <div>
-              <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-indigo-50 text-indigo-700">${t.type || "تحويل"}</span>
-              <div class="font-extrabold text-slate-900 text-sm mt-1">${t.desc || ""}</div>
-              <div class="text-[11px] text-slate-400">${t.date || "—"} ${t.person ? `• <strong class="text-indigo-600">${t.person}</strong>` : ""}</div>
+              <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-indigo-50 text-indigo-700">${t.Type}</span>
+              <div class="font-extrabold text-slate-900 text-sm mt-1">${t.Desc}</div>
+              <div class="text-[11px] text-slate-400">${t.Date || "—"} ${t.Person ? `• <strong class="text-indigo-600">${t.Person}</strong>` : ""}</div>
             </div>
             <div class="text-left tabular-nums">
-              <div class="font-black text-sm text-slate-900">${fmt(t.sentAmt)} ${t.sentCur}</div>
-              <div class="text-[10px] text-slate-500">← ${fmt(t.recAmt)} ${t.recCur}</div>
+              <div class="font-black text-sm text-slate-900">${fmt(t.SentAmt)} ${t.SentCur}</div>
+              <div class="text-[10px] text-slate-500">← ${fmt(t.RecAmt)} ${t.RecCur}</div>
             </div>
           </div>
           <div class="flex items-center justify-between pt-2 border-t border-slate-100 text-xs">
-            <span class="text-slate-500">${t.sentAcc} ← ${t.recAcc}</span>
+            <span class="text-slate-500">${t.SentAcc} ← ${t.RecAcc}</span>
             <button onclick="deleteTransaction('${t.ID}')" class="text-rose-600 font-bold text-xs">حذف</button>
           </div>
         </div>
@@ -965,22 +857,8 @@
     }
 
     function renderPeople(peopleMap) {
-      const names = new Set([
-        ...Object.keys(peopleMap),
-        ...state.peopleContacts.map(p => (p.Name || "").trim()).filter(Boolean)
-      ]);
-      const sorted = Array.from(names).sort((a, b) => a.localeCompare(b, "ar"));
-      const grid = document.getElementById("people-grid");
-      const empty = document.getElementById("people-empty");
-
-      if (sorted.length === 0) {
-        grid.innerHTML = "";
-        empty.classList.remove("hidden");
-        return;
-      }
-      empty.classList.add("hidden");
-
-      grid.innerHTML = sorted.map(name => {
+      const names = Array.from(new Set([...Object.keys(peopleMap), ...state.peopleContacts.map(p => (p.Name || "").trim()).filter(Boolean)])).sort((a, b) => a.localeCompare(b, "ar"));
+      document.getElementById("people-grid").innerHTML = names.map(name => {
         const contact = state.peopleContacts.find(c => (c.Name || "").trim() === name) || {};
         const buckets = peopleMap[name] || {};
         const curRows = Object.keys(buckets).map(cur => {
@@ -994,7 +872,7 @@
               <span class="font-extrabold ${net >= 0 ? "text-emerald-600" : "text-rose-600"}">صافي: ${fmt(net)}</span>
             </div>
           `;
-        }).join("") || `<div class="text-xs text-slate-400">لا توجد أرصدة ديون أو أمانات مسجلة بعد</div>`;
+        }).join("") || `<div class="text-xs text-slate-400">لا توجد أرصدة ديون مسجلة</div>`;
 
         return `
           <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-col justify-between gap-3">
@@ -1005,28 +883,16 @@
               </div>
               <div class="bg-slate-50 rounded-xl p-3 space-y-1">${curRows}</div>
             </div>
-            <button onclick="openSettleForPerson('${name.replace(/'/g, "\\'")}')" class="w-full py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl transition">
-              تسجيل تسوية / دفعة
-            </button>
+            <button onclick="openSettleForPerson('${name.replace(/'/g, "\\'")}')" class="w-full py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl transition">تسجيل تسوية / دفعة</button>
           </div>
         `;
       }).join("");
     }
 
     function renderReminders() {
-      const listEl = document.getElementById("reminders-list");
-      const emptyEl = document.getElementById("reminders-empty");
       const activeCount = state.reminders.filter(r => r.Status === "ACTIVE").length;
       document.getElementById("rem-active-count").textContent = `${activeCount} نشط`;
-
-      if (state.reminders.length === 0) {
-        listEl.innerHTML = "";
-        emptyEl.classList.remove("hidden");
-        return;
-      }
-      emptyEl.classList.add("hidden");
-
-      listEl.innerHTML = state.reminders.slice().reverse().map(r => {
+      document.getElementById("reminders-list").innerHTML = state.reminders.slice().reverse().map(r => {
         const isPaid = r.Status === "PAID";
         return `
           <div class="bg-white rounded-2xl p-4 border ${isPaid ? "border-slate-200 opacity-75" : "border-amber-200"} shadow-sm space-y-3">
@@ -1035,23 +901,17 @@
                 <div class="font-extrabold text-slate-900">${r.Person || "شخص"} • <span class="text-indigo-600 tabular-nums">${fmt(r.Amount)} ${r.Currency || "DA"}</span></div>
                 <div class="text-xs text-slate-500 mt-0.5">${r.Type || ""} ${r.Email ? `• ${r.Email}` : ""}</div>
               </div>
-              <span class="px-2.5 py-0.5 text-[11px] font-extrabold rounded-full ${isPaid ? "bg-emerald-50 text-emerald-700" : "bg-amber-100 text-amber-800"}">${isPaid ? "مسدد (PAID)" : "نشط (ACTIVE)"}</span>
+              <span class="px-2.5 py-0.5 text-[11px] font-extrabold rounded-full ${isPaid ? "bg-emerald-50 text-emerald-700" : "bg-amber-100 text-amber-800"}">${isPaid ? "مسدد" : "نشط"}</span>
             </div>
-
             <div class="text-xs bg-slate-50 p-2.5 rounded-xl space-y-1 tabular-nums">
-              <div><strong>موعد الاستحقاق:</strong> ${r.DueDate || "—"}</div>
-              <div><strong>التكرار:</strong> كل ${r.RepeatDays || 3} أيام • <strong>آخر إرسال:</strong> ${r.LastSent || "لم يُرسل بعد"}</div>
+              <div><strong>موعد الاستحقاق:</strong> ${formatDateClean(r.DueDate) || "—"}</div>
+              <div><strong>التكرار:</strong> كل ${r.RepeatDays || 3} أيام</div>
               ${r.Note ? `<div class="text-slate-600"><strong>ملاحظة:</strong> ${r.Note}</div>` : ""}
             </div>
-
             ${!isPaid ? `
               <div class="flex gap-2">
-                <button onclick="openPostponeModal('${r.ID}')" class="flex-1 py-2 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold rounded-xl transition">
-                  تأجيل الموعد
-                </button>
-                <button onclick="markReminderPaid('${r.ID}')" class="flex-1 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl transition">
-                  تم السداد
-                </button>
+                <button onclick="openPostponeModal('${r.ID}')" class="flex-1 py-2 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold rounded-xl">تأجيل الموعد</button>
+                <button onclick="markReminderPaid('${r.ID}')" class="flex-1 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl">تم السداد</button>
               </div>
             ` : ""}
           </div>
@@ -1060,70 +920,46 @@
     }
 
     function renderAccounts(balances) {
-      document.getElementById("accounts-table-rows").innerHTML = state.accounts.map(a => {
-        const bal = balances[`${a.Name}|${a.DefaultCur}`] || 0;
+      const entries = Object.entries(balances).sort((a, b) => a[0].localeCompare(b[0], "ar"));
+      document.getElementById("accounts-table-rows").innerHTML = entries.map(([k, bal]) => {
+        const [acc, cur] = k.split("|");
         return `
           <tr class="hover:bg-slate-50">
-            <td class="py-3 px-4 font-bold text-slate-900">${a.Name}</td>
-            <td class="py-3 px-4 text-xs text-slate-500">${a.Category}</td>
-            <td class="py-3 px-4 text-xs font-bold">${a.DefaultCur}</td>
+            <td class="py-3 px-4 font-bold text-slate-900">${acc}</td>
+            <td class="py-3 px-4 text-xs font-bold">${cur}</td>
             <td class="py-3 px-4 font-extrabold tabular-nums ${bal < 0 ? "text-rose-600" : "text-slate-900"}">${fmt(bal)}</td>
-            <td class="py-3 px-4 text-center">
-              <button onclick="deleteAccount('${a.Name.replace(/'/g, "\\'")}')" class="p-1.5 text-slate-400 hover:text-rose-600 rounded-lg"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
-            </td>
           </tr>
         `;
       }).join("");
     }
 
-    // --- Actions ---
     function switchTab(tab) {
       ["dashboard", "transactions", "people", "reminders", "accounts"].forEach(t => {
         document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tab);
         const d = document.getElementById(`desk-nav-${t}`); if (d) d.classList.toggle("nav-active", t === tab);
         const m = document.getElementById(`mob-nav-${t}`); if (m) m.classList.toggle("mob-nav-active", t === tab);
       });
-      const titles = {
-        dashboard: "الرئيسية",
-        transactions: "المعاملات",
-        people: "الأشخاص والديون",
-        reminders: "التذكيرات",
-        accounts: "الحسابات والربط"
-      };
+      const titles = { dashboard: "الرئيسية", transactions: "المعاملات", people: "الأشخاص والديون", reminders: "التذكيرات", accounts: "الحسابات والربط" };
       document.getElementById("page-title").textContent = titles[tab];
       lucide.createIcons();
     }
 
     function openModal() {
       document.getElementById("tx-form").reset();
-      document.getElementById("tx-edit-id").value = "";
-      document.getElementById("tx-modal-title").textContent = "معاملة مالية جديدة";
       document.getElementById("tx-date").value = new Date().toISOString().split("T")[0];
       document.getElementById("tx-repeat-days").value = 3;
-      document.getElementById("tx-shared-extra").classList.add("hidden");
       document.getElementById("tx-modal").classList.remove("hidden");
       lucide.createIcons();
     }
 
-    function openSettleForPerson(personName) {
+    function openSettleForPerson(name) {
       openModal();
       document.getElementById("tx-type").value = "تسوية";
-      document.getElementById("tx-person").value = personName;
-      document.getElementById("tx-desc").value = `تسوية / سداد مع ${personName}`;
+      document.getElementById("tx-person").value = name;
+      document.getElementById("tx-desc").value = `تسوية / سداد مع ${name}`;
     }
 
-    function closeModal() {
-      document.getElementById("tx-modal").classList.add("hidden");
-    }
-
-    function onTypeOrAccChange() {
-      const type = document.getElementById("tx-type").value;
-      const sAcc = document.getElementById("tx-sent-acc").value;
-      const rAcc = document.getElementById("tx-rec-acc").value;
-      const isDebtRelated = ["إقراض", "اقتراض", "أمانة"].includes(type) || ["إقراض", "إقتراض", "أمانات"].includes(sAcc) || ["إقراض", "إقتراض", "أمانات"].includes(rAcc);
-      document.getElementById("reminder-fields-box").classList.toggle("ring-2", isDebtRelated);
-      document.getElementById("reminder-fields-box").classList.toggle("ring-amber-400", isDebtRelated);
-    }
+    function closeModal() { document.getElementById("tx-modal").classList.add("hidden"); }
 
     function syncRecvIfSameCur() {
       if (document.getElementById("tx-sent-cur").value === document.getElementById("tx-rec-cur").value) {
@@ -1133,75 +969,53 @@
 
     async function saveTransaction(e) {
       e.preventDefault();
-      const id = "TX-" + Date.now();
       const tx = {
-        ID: id,
-        date: document.getElementById("tx-date").value,
-        type: document.getElementById("tx-type").value,
-        desc: document.getElementById("tx-desc").value.trim(),
-        person: document.getElementById("tx-person").value.trim(),
-        sentAmt: parseFloat(document.getElementById("tx-sent-amt").value) || 0,
-        sentCur: document.getElementById("tx-sent-cur").value,
-        sentAcc: document.getElementById("tx-sent-acc").value,
-        recAmt: parseFloat(document.getElementById("tx-rec-amt").value) || 0,
-        recCur: document.getElementById("tx-rec-cur").value,
-        recAcc: document.getElementById("tx-rec-acc").value,
-        fee: parseFloat(document.getElementById("tx-fee").value) || 0,
-        dueDate: document.getElementById("tx-due-date").value || "",
+        ID: "TX-" + Date.now(),
+        Date: document.getElementById("tx-date").value,
+        Type: document.getElementById("tx-type").value,
+        Desc: document.getElementById("tx-desc").value.trim(),
+        Person: document.getElementById("tx-person").value.trim(),
+        SentAmt: parseFloat(document.getElementById("tx-sent-amt").value) || 0,
+        SentCur: document.getElementById("tx-sent-cur").value,
+        SentAcc: document.getElementById("tx-sent-acc").value,
+        RecAmt: parseFloat(document.getElementById("tx-rec-amt").value) || 0,
+        RecCur: document.getElementById("tx-rec-cur").value,
+        RecAcc: document.getElementById("tx-rec-acc").value,
+        Fee: 0,
+        DueDate: document.getElementById("tx-due-date").value || "",
         repeatDays: parseInt(document.getElementById("tx-repeat-days").value, 10) || 3
       };
 
       state.transactions.push(tx);
-
-      // Create local reminder if dueDate and person provided
-      if (tx.dueDate && tx.person) {
-        const contact = state.peopleContacts.find(p => (p.Name || "").trim() === tx.person) || {};
+      if (tx.DueDate && tx.Person) {
+        const contact = state.peopleContacts.find(p => (p.Name || "").trim() === tx.Person) || {};
         state.reminders.push({
           ID: "REM-" + Date.now(),
-          Person: tx.person,
+          Person: tx.Person,
           Email: contact.Email || "",
-          Amount: tx.recAmt || tx.sentAmt,
-          Currency: tx.recCur || tx.sentCur,
-          Type: tx.recAcc === "إقراض" ? "لي عنده" : "له عندي",
-          DueDate: tx.dueDate,
+          Amount: tx.RecAmt || tx.SentAmt,
+          Currency: tx.RecCur || tx.SentCur,
+          Type: tx.RecAcc === "إقراض" ? "لي عنده" : "له عندي",
+          DueDate: tx.DueDate,
           RepeatDays: tx.repeatDays,
           Status: "ACTIVE",
           LastSent: "",
-          Note: tx.desc
+          Note: tx.Desc
         });
-      }
-
-      // Shared / Car Expense quick loan entry
-      if (document.getElementById("tx-shared-toggle").checked) {
-        const partner = document.getElementById("tx-partner-name").value.trim();
-        const ratio = parseFloat(document.getElementById("tx-partner-ratio").value) || 1;
-        if (partner) {
-          const shareAmt = Number((tx.sentAmt * ratio).toFixed(2));
-          const partnerTx = {
-            ID: "TX-" + (Date.now() + 1),
-            date: tx.date,
-            type: "إقراض",
-            desc: `${partner} - ${tx.desc}`,
-            person: partner,
-            sentAmt: shareAmt,
-            sentCur: tx.sentCur,
-            sentAcc: tx.sentAcc,
-            recAmt: shareAmt,
-            recCur: tx.sentCur,
-            recAcc: "إقراض",
-            fee: 0,
-            dueDate: tx.dueDate || "",
-            repeatDays: tx.repeatDays
-          };
-          state.transactions.push(partnerTx);
-          await postToSheet({ action: "ADD_TX", data: partnerTx });
-        }
       }
 
       persistLocal();
       closeModal();
       renderAll();
-      await postToSheet({ action: "ADD_TX", data: tx });
+      await postToSheet({
+        action: "ADD_TX",
+        data: {
+          date: tx.Date, type: tx.Type, desc: tx.Desc, person: tx.Person,
+          sentAmt: tx.SentAmt, sentCur: tx.SentCur, sentAcc: tx.SentAcc,
+          recAmt: tx.RecAmt, recCur: tx.RecCur, recAcc: tx.RecAcc,
+          fee: 0, dueDate: tx.DueDate, repeatDays: tx.repeatDays
+        }
+      });
       showToast("تم حفظ المعاملة ومزامنتها");
     }
 
@@ -1209,28 +1023,22 @@
       state.transactions = state.transactions.filter(t => t.ID !== id);
       persistLocal();
       renderAll();
-      showToast("تم حذف المعاملة محلياً");
+      showToast("تم الحذف محلياً");
     }
 
     function savePersonContact(e) {
       e.preventDefault();
-      const name = document.getElementById("p-name").value.trim();
-      const email = document.getElementById("p-email").value.trim();
-      const phone = document.getElementById("p-phone").value.trim();
-      if (!name) return;
-
-      const idx = state.peopleContacts.findIndex(p => (p.Name || "").trim() === name);
-      if (idx > -1) {
-        state.peopleContacts[idx] = { ...state.peopleContacts[idx], Name: name, Email: email, Phone: phone };
-      } else {
-        state.peopleContacts.push({ Name: name, Email: email, Phone: phone, Notes: "" });
-      }
-      document.getElementById("p-name").value = "";
-      document.getElementById("p-email").value = "";
-      document.getElementById("p-phone").value = "";
+      const Name = document.getElementById("p-name").value.trim();
+      const Email = document.getElementById("p-email").value.trim();
+      const Phone = document.getElementById("p-phone").value.trim();
+      if (!Name) return;
+      const idx = state.peopleContacts.findIndex(p => (p.Name || "").trim() === Name);
+      if (idx > -1) state.peopleContacts[idx] = { ...state.peopleContacts[idx], Name, Email, Phone };
+      else state.peopleContacts.push({ Name, Email, Phone, Notes: "" });
+      e.target.reset();
       persistLocal();
       renderAll();
-      showToast(`تم حفظ بيانات ${name}`);
+      showToast(`تم حفظ بيانات ${Name}`);
     }
 
     function openPostponeModal(remId) {
@@ -1238,33 +1046,25 @@
       if (!rem) return;
       document.getElementById("postpone-rem-id").value = rem.ID;
       document.getElementById("postpone-rem-info").textContent = `${rem.Person} • ${fmt(rem.Amount)} ${rem.Currency}`;
-      document.getElementById("postpone-new-date").value = rem.DueDate || "";
+      document.getElementById("postpone-new-date").value = formatDateClean(rem.DueDate);
       document.getElementById("postpone-repeat-days").value = rem.RepeatDays || 3;
       document.getElementById("postpone-modal").classList.remove("hidden");
-      lucide.createIcons();
     }
 
-    function closePostponeModal() {
-      document.getElementById("postpone-modal").classList.add("hidden");
-    }
+    function closePostponeModal() { document.getElementById("postpone-modal").classList.add("hidden"); }
 
     async function confirmPostponeReminder(e) {
       e.preventDefault();
       const id = document.getElementById("postpone-rem-id").value;
       const newDueDate = document.getElementById("postpone-new-date").value;
       const repeatDays = parseInt(document.getElementById("postpone-repeat-days").value, 10) || 3;
-
       const rem = state.reminders.find(r => r.ID === id);
-      if (rem) {
-        rem.DueDate = newDueDate;
-        rem.RepeatDays = repeatDays;
-        rem.Status = "ACTIVE";
-      }
+      if (rem) { rem.DueDate = newDueDate; rem.RepeatDays = repeatDays; rem.Status = "ACTIVE"; }
       persistLocal();
       closePostponeModal();
       renderAll();
       await postToSheet({ action: "POSTPONE_REMINDER", id, newDueDate, repeatDays });
-      showToast("تم تأجيل موعد التذكير");
+      showToast("تم تأجيل التذكير");
     }
 
     async function markReminderPaid(id) {
@@ -1273,13 +1073,13 @@
       persistLocal();
       renderAll();
       await postToSheet({ action: "MARK_PAID", id });
-      showToast("تم تسجيل التذكير كمسدد");
+      showToast("تم تسجيل السداد");
     }
 
     function saveWebAppUrl() {
       state.webAppUrl = document.getElementById("webapp-url-input").value.trim() || DEFAULT_WEBAPP_URL;
       persistLocal();
-      showToast("تم حفظ رابط Web App");
+      showToast("تم حفظ الرابط");
     }
 
     function addAccount(e) {
@@ -1287,30 +1087,22 @@
       const Name = document.getElementById("acc-name").value.trim();
       const Category = document.getElementById("acc-cat").value;
       const DefaultCur = document.getElementById("acc-cur").value;
-      if (!Name) return;
-      if (state.accounts.some(a => a.Name === Name)) return showToast("الحساب موجود بالفعل");
+      if (!Name || state.accounts.some(a => a.Name === Name)) return;
       state.accounts.push({ Name, Category, DefaultCur });
-      document.getElementById("acc-name").value = "";
+      e.target.reset();
       persistLocal();
       renderAll();
-      showToast(`تمت إضافة حساب ${Name}`);
-    }
-
-    function deleteAccount(name) {
-      state.accounts = state.accounts.filter(a => a.Name !== name);
-      persistLocal();
-      renderAll();
-      showToast("تم حذف الحساب");
+      showToast(`تمت إضافة ${Name}`);
     }
 
     function clearLocalData() {
+      localStorage.clear();
       state.transactions = [];
       state.reminders = [];
       state.peopleContacts = [];
       state.accounts = [...DEFAULT_ACCOUNTS];
-      persistLocal();
       renderAll();
-      showToast("تم تفريغ البيانات المحلية والبدء من جديد");
+      syncFromSheet();
     }
 
     function exportCSV() {
@@ -1319,18 +1111,16 @@
       const blob = new Blob(["\uFEFF" + [headers.join(","), ...rows].join("\n")], { type: "text/csv;charset=utf-8;" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = `mali-transactions-${new Date().toISOString().split("T")[0]}.csv`;
+      a.download = "mali-transactions.csv";
       a.click();
-      showToast("تم تصدير CSV");
     }
 
     function exportJSON() {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = `mali-backup-${new Date().toISOString().split("T")[0]}.json`;
+      a.download = "mali-backup.json";
       a.click();
-      showToast("تم تحميل النسخة الاحتياطية JSON");
     }
 
     window.addEventListener("DOMContentLoaded", initApp);
