@@ -33,9 +33,10 @@
       <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-md shadow-indigo-200">
         <i data-lucide="wallet" class="w-5 h-5"></i>
       </div>
-      <div>
-        <h1 class="text-xl font-extrabold text-slate-900 leading-tight">مالي</h1>
-        <p id="license-badge" class="text-[11px] font-bold text-emerald-600 truncate">ترخيص نشط • FIFO</p>
+      <div class="min-w-0">
+        <h1 class="text-xl font-extrabold text-slate-900 leading-tight">مالي <span id="build-tag" class="text-[10px] text-indigo-600"></span></h1>
+        <p id="license-badge" class="text-[11px] font-bold text-emerald-600 truncate">الجهاز غير مربوط بإيميل</p>
+        <p id="device-id-badge" class="text-[10px] text-slate-400 font-mono truncate"></p>
       </div>
     </div>
 
@@ -59,7 +60,10 @@
     </nav>
 
     <div class="p-4 border-t border-slate-100 space-y-2">
-      <button onclick="syncFromSheet()" class="w-full py-2.5 px-3 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 rounded-xl font-bold text-xs flex items-center justify-center gap-2 transition">
+      <button onclick="checkForNewBuild(true)" class="w-full py-2 px-3 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl font-bold text-xs flex items-center justify-center gap-2 transition">
+        <i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i><span>فحص تحديث index.html الآن</span>
+      </button>
+      <button onclick="syncFromSheet(true)" class="w-full py-2.5 px-3 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 rounded-xl font-bold text-xs flex items-center justify-center gap-2 transition">
         <i data-lucide="refresh-cw" class="w-4 h-4"></i><span>مزامنة مع Google Sheets</span>
       </button>
       <button onclick="openModal()" class="w-full py-3 px-4 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold shadow-md shadow-indigo-200 flex items-center justify-center gap-2 transition active:scale-95">
@@ -70,19 +74,25 @@
 
   <!-- Main Content -->
   <div class="flex-1 lg:mr-64 flex flex-col min-h-screen pb-24 lg:pb-8">
-    <header class="sticky top-0 z-20 bg-white/90 backdrop-blur-md border-b border-slate-200 px-4 sm:px-6 py-3 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <div class="lg:hidden w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm">
+    <header class="sticky top-0 z-20 bg-white/90 backdrop-blur-md border-b border-slate-200 px-4 sm:px-6 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="lg:hidden w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm shrink-0">
           <i data-lucide="wallet" class="w-5 h-5"></i>
         </div>
-        <div>
-          <h2 id="page-title" class="text-lg sm:text-xl font-extrabold text-slate-900">الرئيسية</h2>
-          <p id="sync-status-sub" class="text-[11px] text-slate-500">اضغط على أي رصيد لعرض معاملاته أو إضافة رصيد افتتاحي</p>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h2 id="page-title" class="text-lg sm:text-xl font-extrabold text-slate-900">الرئيسية</h2>
+            <span id="header-bound-email" class="text-[11px] font-bold bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded-full truncate max-w-[200px]">غير مربوط بإيميل</span>
+          </div>
+          <p id="sync-status-sub" class="text-[11px] text-slate-500 truncate">تحديث تلقائي مفعّل عند رفع index.html • اضغط على أي رصيد للتفاصيل</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-2">
-        <button onclick="syncFromSheet()" class="flex items-center gap-1.5 px-3 py-2 text-xs font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-lg transition active:scale-95">
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button onclick="checkForNewBuild(true)" class="lg:hidden flex items-center gap-1 px-2.5 py-2 text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition" title="فحص تحديث index.html">
+          <i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i><span>تحديث</span>
+        </button>
+        <button onclick="syncFromSheet(true)" class="flex items-center gap-1.5 px-3 py-2 text-xs font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-lg transition active:scale-95">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i><span>مزامنة</span>
         </button>
         <button onclick="openModal()" class="flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg shadow-sm transition active:scale-95">
@@ -92,6 +102,15 @@
     </header>
 
     <main class="flex-1 p-4 sm:p-6 max-w-7xl w-full mx-auto space-y-6">
+
+      <!-- Payment / Approval Lock Banner when blocked or expired -->
+      <div id="payment-lock-banner" class="hidden bg-rose-50 border border-rose-200 rounded-2xl p-4 space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <div class="font-extrabold text-rose-900 text-sm" id="payment-lock-title">مطلوب تفعيل أو تجديد الاشتراك لهذا الجهاز / البريد الإلكتروني</div>
+          <button onclick="switchTab('accounts')" class="px-3 py-1.5 bg-rose-600 text-white text-xs font-bold rounded-lg">إعدادات الربط والدفع</button>
+        </div>
+        <p id="payment-lock-msg" class="text-xs text-rose-700"></p>
+      </div>
 
       <!-- TAB 1: DASHBOARD -->
       <section id="tab-dashboard" class="fade-in space-y-6">
@@ -255,32 +274,51 @@
         <div id="reminders-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
       </section>
 
-      <!-- TAB 5: ACCOUNTS, MULTI-USER SHEET & LICENSE -->
+      <!-- TAB 5: ACCOUNTS, DEVICE BINDING, MULTI-USER SHEET & LICENSE -->
       <section id="tab-accounts" class="hidden fade-in space-y-6">
         <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
-          <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
-            <i data-lucide="shield-check" class="w-5 h-5 text-indigo-600"></i>
-            قاعدة بيانات المستخدم (Google Sheets الخاص بك) وترخيص التفعيل
-          </h3>
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <div>
+              <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+                <i data-lucide="shield-check" class="w-5 h-5 text-indigo-600"></i>
+                ربط الجهاز بالبريد الإلكتروني، موافقة الجهاز، وقاعدة بيانات Google Sheets
+              </h3>
+              <p class="text-xs text-slate-500 mt-0.5">يُحفظ اعتماد الجهاز محلياً بعد الموافقة (الإنترنت مطلوب في أول مرة وعند المزامنة مع Google Sheets).</p>
+            </div>
+            <div class="text-left text-xs bg-slate-50 border border-slate-200 px-3 py-2 rounded-xl">
+              <div><strong>الإيميل المربوط بهذا الجهاز:</strong> <span id="detail-bound-email" class="text-indigo-700 font-bold">—</span></div>
+              <div><strong>معرف الجهاز:</strong> <span id="detail-device-id" class="font-mono text-slate-600">—</span></div>
+              <div><strong>حالة الموافقة / الدفع:</strong> <span id="detail-approval-state" class="font-bold text-emerald-700">معتمد</span></div>
+            </div>
+          </div>
+
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">البريد الإلكتروني للمستخدم (للترخيص)</label>
+              <label class="block text-xs font-bold text-slate-700 mb-1">البريد الإلكتروني المربوط بهذا الجهاز</label>
               <input type="email" id="user-license-email" dir="ltr" placeholder="user@example.com" class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl">
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">رابط Web App الخاص بشيت ترخيص المطور (اختياري)</label>
+              <label class="block text-xs font-bold text-slate-700 mb-1">رابط Web App الخاص بشيت التراخيص والمدفوعات (اختياري)</label>
               <input type="url" id="license-webapp-input" dir="ltr" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3 py-2 text-xs font-mono bg-slate-50 border border-slate-200 rounded-xl">
             </div>
           </div>
+
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">رابط Google Apps Script الخاص بقاعدة بيانات المستخدم</label>
             <div class="flex flex-col sm:flex-row gap-2">
               <input type="url" id="webapp-url-input" dir="ltr" class="flex-1 px-3 py-2 text-xs font-mono bg-slate-50 border border-slate-200 rounded-xl">
               <button onclick="saveWebAppUrl()" class="px-4 py-2 bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold rounded-xl transition">حفظ الإعدادات</button>
-              <button onclick="verifyAndSync()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl transition">تحقق ومزامنة</button>
+              <button onclick="approveDeviceAndSync()" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl transition">موافقة الجهاز ومزامنة</button>
             </div>
           </div>
+
+          <div id="sync-diagnostic-box" class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 space-y-1">
+            <div class="font-bold text-slate-800">سجل تشخيص المزامنة والموافقة:</div>
+            <div id="sync-diag-text">جاهز للمزامنة — اضغط «موافقة الجهاز ومزامنة» للتحقق وجلب البيانات.</div>
+          </div>
+
           <div class="flex flex-wrap gap-2 pt-1">
+            <button onclick="checkForNewBuild(true)" class="px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold rounded-lg">فحص تحديث index.html الآن</button>
             <button onclick="exportCSV()" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-lg">تصدير CSV</button>
             <button onclick="exportJSON()" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-lg">نسخة احتياطية JSON</button>
             <button onclick="clearLocalData()" class="px-3 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold rounded-lg mr-auto">تفريغ الكاش وإعادة السحب</button>
@@ -519,16 +557,22 @@
   </div>
 
   <script>
+    // غيّر هذا المعرّف في كل مرة ترفع فيها index.html ليحدّث التطبيق نفسه تلقائياً لدى المستخدمين
+    const APP_BUILD_ID = "2026-12-17-v8";
+
     const DEFAULT_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbxLayOjhp9qQyelqRjacSpT1f-21UUpQMUDazAxV7OYjOX3CLZzeks9jqsO9Yn8CaR6/exec";
     const STORAGE_KEYS = {
-      TX: "mali_v6_tx",
-      ACC: "mali_v6_acc",
-      PEOPLE: "mali_v6_people",
-      REM: "mali_v6_rem",
-      URL: "mali_v6_url",
-      LIC_EMAIL: "mali_v6_lic_email",
-      LIC_URL: "mali_v6_lic_url",
-      LIC_VALID: "mali_v6_lic_valid"
+      BUILD: "mali_seen_build_id",
+      TX: "mali_v8_tx",
+      ACC: "mali_v8_acc",
+      PEOPLE: "mali_v8_people",
+      REM: "mali_v8_rem",
+      URL: "mali_v8_url",
+      LIC_EMAIL: "mali_v8_lic_email",
+      LIC_URL: "mali_v8_lic_url",
+      DEV_ID: "mali_v8_dev_id",
+      DEV_APPROVED: "mali_v8_dev_approved",
+      PAYMENT_DUE_MSG: "mali_v8_payment_msg"
     };
 
     const DEFAULT_ACCOUNTS = [
@@ -552,11 +596,14 @@
       webAppUrl: DEFAULT_WEBAPP_URL,
       licenseEmail: "",
       licenseWebAppUrl: "",
-      licenseValid: true
+      deviceId: "",
+      deviceApproved: false,
+      paymentDueMsg: ""
     };
 
     let lastEngineResult = null;
     let pendingClarificationTx = null;
+    let isCheckingBuild = false;
 
     function formatDateClean(val) {
       if (!val) return "";
@@ -577,25 +624,75 @@
       return fallbackVal;
     }
 
-    function initApp() {
-      if ("serviceWorker" in navigator) {
-        navigator.serviceWorker.register("sw.js").catch(() => {});
+    // تحديث تلقائي عند اكتشاف نسخة جديدة من index.html على الخادم
+    async function checkForNewBuild(manual = false) {
+      if (!navigator.onLine || isCheckingBuild) return;
+      isCheckingBuild = true;
+      try {
+        const baseUrl = window.location.href.split("?")[0];
+        const resp = await fetch(`${baseUrl}?build_check=${Date.now()}`, { cache: "no-store" });
+        if (!resp.ok) return;
+        const htmlText = await resp.text();
+        const match = htmlText.match(/const\s+APP_BUILD_ID\s*=\s*["']([^"']+)["']/);
+        const remoteBuild = match ? match[1] : "";
+        const lastSeen = localStorage.getItem(STORAGE_KEYS.BUILD) || "";
+
+        if (remoteBuild && remoteBuild !== APP_BUILD_ID) {
+          localStorage.setItem(STORAGE_KEYS.BUILD, remoteBuild);
+          showToast("تم اكتشاف تحديث جديد لـ index.html — جاري التحديث تلقائياً...");
+          window.location.replace(`${baseUrl}?v=${encodeURIComponent(remoteBuild)}&_=${Date.now()}`);
+          return;
+        }
+
+        if (remoteBuild && remoteBuild !== lastSeen) {
+          localStorage.setItem(STORAGE_KEYS.BUILD, remoteBuild);
+        }
+        if (manual) showToast("أنت على أحدث إصدار من index.html");
+      } catch (e) {
+      } finally {
+        isCheckingBuild = false;
       }
-      state.webAppUrl = readWithFallback(STORAGE_KEYS.URL, ["mali_v5_url", "mali_v4_url", "mali_v3_url"], DEFAULT_WEBAPP_URL);
-      state.licenseEmail = readWithFallback(STORAGE_KEYS.LIC_EMAIL, ["mali_v5_lic_email", "mali_v4_lic_email", "mali_v3_lic_email"], "");
-      state.licenseWebAppUrl = readWithFallback(STORAGE_KEYS.LIC_URL, ["mali_v5_lic_url", "mali_v4_lic_url", "mali_v3_lic_url"], "");
-      const licValidRaw = readWithFallback(STORAGE_KEYS.LIC_VALID, ["mali_v5_lic_valid", "mali_v4_lic_valid", "mali_v3_lic_valid"], "true");
-      state.licenseValid = licValidRaw !== "false";
+    }
+
+    function getOrCreateDeviceId() {
+      let id = readWithFallback(STORAGE_KEYS.DEV_ID, ["mali_v7_dev_id", "mali_v6_dev_id", "mali_dev_id"], "");
+      if (!id) {
+        id = "DEV-" + Math.random().toString(36).slice(2, 8).toUpperCase() + "-" + Date.now().toString(36).slice(-4).toUpperCase();
+      }
+      return id;
+    }
+
+    function setDiag(msg) {
+      const el = document.getElementById("sync-diag-text");
+      if (el) el.textContent = msg;
+    }
+
+    function initApp() {
+      localStorage.setItem(STORAGE_KEYS.BUILD, APP_BUILD_ID);
+      const buildTag = document.getElementById("build-tag");
+      if (buildTag) buildTag.textContent = APP_BUILD_ID;
+
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("sw.js").then(reg => {
+          reg.update().catch(() => {});
+        }).catch(() => {});
+      }
+
+      state.deviceId = getOrCreateDeviceId();
+      state.webAppUrl = readWithFallback(STORAGE_KEYS.URL, ["mali_v7_url", "mali_v6_url", "mali_v5_url"], DEFAULT_WEBAPP_URL);
+      state.licenseEmail = readWithFallback(STORAGE_KEYS.LIC_EMAIL, ["mali_v7_lic_email", "mali_v6_lic_email", "mali_v5_lic_email"], "");
+      state.licenseWebAppUrl = readWithFallback(STORAGE_KEYS.LIC_URL, ["mali_v7_lic_url", "mali_v6_lic_url", "mali_v5_lic_url"], "");
+      state.deviceApproved = readWithFallback(STORAGE_KEYS.DEV_APPROVED, ["mali_v7_dev_approved", "mali_v6_dev_approved"], "false") === "true";
+      state.paymentDueMsg = readWithFallback(STORAGE_KEYS.PAYMENT_DUE_MSG, ["mali_v7_payment_msg"], "");
 
       document.getElementById("webapp-url-input").value = state.webAppUrl;
       document.getElementById("user-license-email").value = state.licenseEmail;
       document.getElementById("license-webapp-input").value = state.licenseWebAppUrl;
-      updateLicenseBadge();
 
-      const savedAcc = JSON.parse(readWithFallback(STORAGE_KEYS.ACC, ["mali_v5_acc", "mali_v4_acc", "mali_v3_acc", "mali_v2_acc"], "null"));
-      const savedTx = JSON.parse(readWithFallback(STORAGE_KEYS.TX, ["mali_v5_tx", "mali_v4_tx", "mali_v3_tx", "mali_v2_tx"], "[]"));
-      const savedPeople = JSON.parse(readWithFallback(STORAGE_KEYS.PEOPLE, ["mali_v5_people", "mali_v4_people", "mali_v3_people", "mali_v2_people"], "[]"));
-      const savedRem = JSON.parse(readWithFallback(STORAGE_KEYS.REM, ["mali_v5_rem", "mali_v4_rem", "mali_v3_rem", "mali_v2_rem"], "[]"));
+      const savedAcc = JSON.parse(readWithFallback(STORAGE_KEYS.ACC, ["mali_v7_acc", "mali_v6_acc", "mali_v5_acc"], "null"));
+      const savedTx = JSON.parse(readWithFallback(STORAGE_KEYS.TX, ["mali_v7_tx", "mali_v6_tx", "mali_v5_tx"], "[]"));
+      const savedPeople = JSON.parse(readWithFallback(STORAGE_KEYS.PEOPLE, ["mali_v7_people", "mali_v6_people", "mali_v5_people"], "[]"));
+      const savedRem = JSON.parse(readWithFallback(STORAGE_KEYS.REM, ["mali_v7_rem", "mali_v6_rem", "mali_v5_rem"], "[]"));
 
       state.accounts = Array.isArray(savedAcc) && savedAcc.length > 0 ? savedAcc : [...DEFAULT_ACCOUNTS];
       state.transactions = Array.isArray(savedTx) ? savedTx : [];
@@ -603,19 +700,70 @@
       state.reminders = Array.isArray(savedRem) ? savedRem : [];
 
       persistLocal();
+      updateDeviceAndEmailUI();
       renderAll();
-      verifyAndSync();
+
+      checkForNewBuild(false);
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) checkForNewBuild(false);
+      });
+      window.addEventListener("focus", () => checkForNewBuild(false));
+
+      if (!state.deviceApproved && navigator.onLine) {
+        approveDeviceAndSync(false);
+      } else if (!state.deviceApproved) {
+        document.getElementById("sync-status-sub").textContent = "الجهاز بانتظار الموافقة عبر الإنترنت في أول مرة (تبويب الحسابات والربط)";
+      }
     }
 
-    function updateLicenseBadge() {
-      const badge = document.getElementById("license-badge");
-      if (!badge) return;
-      if (state.licenseValid) {
-        badge.textContent = state.licenseEmail ? `مفعّل: ${state.licenseEmail}` : "ترخيص نشط • FIFO";
-        badge.className = "text-[11px] font-bold text-emerald-600 truncate";
+    function updateDeviceAndEmailUI() {
+      const emailText = state.licenseEmail ? state.licenseEmail : "غير مربوط بإيميل";
+      const headerEmail = document.getElementById("header-bound-email");
+      const detailEmail = document.getElementById("detail-bound-email");
+      const detailDev = document.getElementById("detail-device-id");
+      const devBadge = document.getElementById("device-id-badge");
+      const licBadge = document.getElementById("license-badge");
+      const approvalEl = document.getElementById("detail-approval-state");
+      const lockBanner = document.getElementById("payment-lock-banner");
+
+      if (headerEmail) headerEmail.textContent = emailText;
+      if (detailEmail) detailEmail.textContent = emailText;
+      if (detailDev) detailDev.textContent = state.deviceId;
+      if (devBadge) devBadge.textContent = `جهاز: ${state.deviceId}`;
+
+      if (state.paymentDueMsg) {
+        if (licBadge) {
+          licBadge.textContent = `مطلوب دفع/تجديد • ${emailText}`;
+          licBadge.className = "text-[11px] font-bold text-rose-600 truncate";
+        }
+        if (approvalEl) {
+          approvalEl.textContent = "معلق بسبب الدفع / التجديد";
+          approvalEl.className = "font-bold text-rose-600";
+        }
+        if (lockBanner) {
+          lockBanner.classList.remove("hidden");
+          document.getElementById("payment-lock-msg").textContent = state.paymentDueMsg;
+        }
+      } else if (state.deviceApproved) {
+        if (licBadge) {
+          licBadge.textContent = `معتمد بالجهاز • ${emailText}`;
+          licBadge.className = "text-[11px] font-bold text-emerald-600 truncate";
+        }
+        if (approvalEl) {
+          approvalEl.textContent = "معتمد على هذا الجهاز";
+          approvalEl.className = "font-bold text-emerald-700";
+        }
+        if (lockBanner) lockBanner.classList.add("hidden");
       } else {
-        badge.textContent = "الترخيص غير مفعّل";
-        badge.className = "text-[11px] font-bold text-rose-600";
+        if (licBadge) {
+          licBadge.textContent = `بانتظار موافقة الجهاز • ${emailText}`;
+          licBadge.className = "text-[11px] font-bold text-amber-600 truncate";
+        }
+        if (approvalEl) {
+          approvalEl.textContent = "بانتظار الموافقة";
+          approvalEl.className = "font-bold text-amber-600";
+        }
+        if (lockBanner) lockBanner.classList.add("hidden");
       }
     }
 
@@ -627,7 +775,9 @@
       localStorage.setItem(STORAGE_KEYS.URL, state.webAppUrl);
       localStorage.setItem(STORAGE_KEYS.LIC_EMAIL, state.licenseEmail);
       localStorage.setItem(STORAGE_KEYS.LIC_URL, state.licenseWebAppUrl);
-      localStorage.setItem(STORAGE_KEYS.LIC_VALID, String(state.licenseValid));
+      localStorage.setItem(STORAGE_KEYS.DEV_ID, state.deviceId);
+      localStorage.setItem(STORAGE_KEYS.DEV_APPROVED, String(state.deviceApproved));
+      localStorage.setItem(STORAGE_KEYS.PAYMENT_DUE_MSG, state.paymentDueMsg);
     }
 
     function showToast(msg) {
@@ -722,7 +872,6 @@
         ManualCostDA: Number(tx.CostDA ?? tx.costDA) || 0
       }));
 
-      // استنتاج سعر الصرف المرجعي من التحويلات التي تتضمن الدينار (DA) مباشرة
       const impliedRateByCur = { EUR: null, USD: null };
       for (const tx of normalized) {
         if (tx.SentCur === "DA" && tx.SentAmt > 0 && tx.RecAmt > 0 && tx.RecCur !== "DA") {
@@ -938,65 +1087,133 @@
       };
     }
 
-    async function checkLicenseStatus() {
+    async function verifyDeviceOnServer(email, deviceId) {
       const licUrl = (state.licenseWebAppUrl || "").trim();
-      const email = (state.licenseEmail || "").trim().toLowerCase();
-      if (!licUrl || !email) {
-        state.licenseValid = true;
-        updateLicenseBadge();
-        return true;
+      if (!licUrl) return { approved: true, paymentMsg: "" };
+      const sep = licUrl.includes("?") ? "&" : "?";
+      const target = `${licUrl}${sep}action=checkLicense&email=${encodeURIComponent(email)}&deviceId=${encodeURIComponent(deviceId)}`;
+      const res = await fetch(target);
+      if (!res.ok) throw new Error(`HTTP ${res.status} من خادم الترخيص`);
+      const data = await res.json();
+      if (data && data.active === false) {
+        return {
+          approved: false,
+          paymentMsg: data.message || `الترخيص أو الدفع غير نشط للبريد ${email} على الجهاز ${deviceId}.`
+        };
       }
-      try {
-        const sep = licUrl.includes("?") ? "&" : "?";
-        const res = await fetch(`${licUrl}${sep}action=checkLicense&email=${encodeURIComponent(email)}`);
-        const data = await res.json();
-        state.licenseValid = Boolean(data && data.active === true);
-        persistLocal();
-        updateLicenseBadge();
-        return state.licenseValid;
-      } catch (e) {
-        return state.licenseValid;
-      }
+      return { approved: true, paymentMsg: "" };
     }
 
-    async function verifyAndSync() {
-      const ok = await checkLicenseStatus();
-      if (!ok) {
-        document.getElementById("sync-status-sub").textContent = "المزامنة متوقفة — تحقق من الترخيص في تبويب الحسابات";
+    async function approveDeviceAndSync(showFeedback = true) {
+      const emailInput = document.getElementById("user-license-email");
+      const licUrlInput = document.getElementById("license-webapp-input");
+      const sheetUrlInput = document.getElementById("webapp-url-input");
+
+      if (emailInput && emailInput.value.trim()) state.licenseEmail = emailInput.value.trim();
+      if (licUrlInput) state.licenseWebAppUrl = licUrlInput.value.trim();
+      if (sheetUrlInput && sheetUrlInput.value.trim()) state.webAppUrl = sheetUrlInput.value.trim();
+
+      if (!navigator.onLine) {
+        if (state.deviceApproved && !state.paymentDueMsg) {
+          setDiag("أنت غير متصل بالإنترنت — الجهاز معتمد مسبقاً ويعمل محلياً. اتصل بالإنترنت للمزامنة مع Google Sheets.");
+          if (showFeedback) showToast("الجهاز معتمد مسبقاً (بدون إنترنت)");
+          return;
+        }
+        setDiag("لا يوجد اتصال بالإنترنت لإتمام موافقة الجهاز لأول مرة أو المزامنة.");
+        if (showFeedback) showToast("يلزم اتصال بالإنترنت للموافقة والمزامنة");
         return;
       }
-      await syncFromSheet();
+
+      try {
+        setDiag("جاري التحقق من موافقة الجهاز والبريد الإلكتروني...");
+        const licRes = await verifyDeviceOnServer(state.licenseEmail, state.deviceId);
+        if (!licRes.approved) {
+          state.deviceApproved = false;
+          state.paymentDueMsg = licRes.paymentMsg;
+          persistLocal();
+          updateDeviceAndEmailUI();
+          setDiag(`مرفوض: ${state.paymentDueMsg}`);
+          if (showFeedback) showToast("مطلوب تفعيل أو دفع لهذا الجهاز");
+          return;
+        }
+
+        state.deviceApproved = true;
+        state.paymentDueMsg = "";
+        persistLocal();
+        updateDeviceAndEmailUI();
+        setDiag(`تمت الموافقة وحفظ الاعتماد على الجهاز (${state.deviceId}) للبريد ${state.licenseEmail || "غير محدد"}. جاري المزامنة مع Google Sheets...`);
+
+        await syncFromSheet(showFeedback);
+      } catch (err) {
+        setDiag(`تعذر التحقق/المزامنة: ${err.message}. تأكد من نشر Apps Script كـ Web App (Execute as: Me, Access: Anyone).`);
+        if (showFeedback) showToast("تعذر الاتصال بـ Google Sheets");
+      }
     }
 
-    async function syncFromSheet() {
-      if (!state.licenseValid) return showToast("الترخيص غير نشط");
+    async function syncFromSheet(showFeedback = true) {
+      if (state.paymentDueMsg) {
+        updateDeviceAndEmailUI();
+        if (showFeedback) showToast("المزامنة متوقفة بسبب الدفع/التجديد");
+        return;
+      }
       const url = (state.webAppUrl || "").trim();
-      if (!url) return showToast("يرجى إدخال رابط Web App الخاص بالمستخدم");
+      if (!url) {
+        setDiag("لم يتم إدخال رابط Google Apps Script الخاص بقاعدة بيانات المستخدم.");
+        if (showFeedback) showToast("أدخل رابط Web App أولاً");
+        return;
+      }
       const sub = document.getElementById("sync-status-sub");
-      sub.textContent = "جاري السحب من Google Sheets...";
+      sub.textContent = "جاري المزامنة مع Google Sheets...";
+      setDiag(`جاري جلب البيانات من: ${url}`);
       try {
-        const res = await fetch(url);
-        const data = await res.json();
-        if (Array.isArray(data.accounts) && data.accounts.length > 0) state.accounts = data.accounts.filter(a => a && a.Name);
-        if (Array.isArray(data.transactions)) state.transactions = data.transactions.filter(t => t && (t.ID || t.Desc || Number(t.SentAmt) || Number(t.RecAmt)));
-        if (Array.isArray(data.people)) state.peopleContacts = data.people.filter(p => p && p.Name);
-        if (Array.isArray(data.reminders)) state.reminders = data.reminders.filter(r => r && (r.ID || r.Person));
+        const res = await fetch(url, { redirect: "follow" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const text = await res.text();
+        let data;
+        try {
+          data = JSON.parse(text);
+        } catch (parseErr) {
+          throw new Error("الاستجابة ليست JSON — تحقق من أن doGet يعيد JSON صحيح");
+        }
+
+        if (Array.isArray(data.accounts) && data.accounts.length > 0) {
+          state.accounts = data.accounts.filter(a => a && a.Name);
+        }
+        if (Array.isArray(data.transactions)) {
+          state.transactions = data.transactions.filter(t => t && (t.ID || t.Desc || Number(t.SentAmt) || Number(t.RecAmt)));
+        }
+        if (Array.isArray(data.people)) {
+          state.peopleContacts = data.people.filter(p => p && p.Name);
+        }
+        if (Array.isArray(data.reminders)) {
+          state.reminders = data.reminders.filter(r => r && (r.ID || r.Person));
+        }
+
+        state.deviceApproved = true;
         persistLocal();
+        updateDeviceAndEmailUI();
         renderAll();
-        sub.textContent = `تمت المزامنة: ${state.transactions.length} معاملة`;
-        showToast(`تمت مزامنة ${state.transactions.length} معاملة`);
+        sub.textContent = `تمت المزامنة: ${state.transactions.length} معاملة • ${state.licenseEmail || "جهاز معتمد"}`;
+        setDiag(`نجحت المزامنة! تم جلب ${state.transactions.length} معاملة و ${state.accounts.length} حساب للجهاز ${state.deviceId}.`);
+        if (showFeedback) showToast(`تمت مزامنة ${state.transactions.length} معاملة`);
       } catch (e) {
-        sub.textContent = "تعذر الجلب المباشر — تحقق من صلاحية النشر Anyone";
-        showToast("تعذر الجلب من Google Sheets");
+        sub.textContent = `فشلت المزامنة: ${e.message}`;
+        setDiag(`فشلت المزامنة: ${e.message}`);
+        if (showFeedback) showToast("تعذر الجلب من Google Sheets");
       }
     }
 
     async function postToSheet(payload) {
-      if (!state.licenseValid) return;
+      if (state.paymentDueMsg) return;
       const url = (state.webAppUrl || "").trim();
-      if (!url) return;
+      if (!url || !navigator.onLine) return;
       try {
-        await fetch(url, { method: "POST", mode: "no-cors", body: JSON.stringify(payload) });
+        await fetch(url, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ ...payload, deviceId: state.deviceId, userEmail: state.licenseEmail })
+        });
       } catch (e) {}
     }
 
@@ -1616,8 +1833,9 @@
       state.licenseEmail = document.getElementById("user-license-email").value.trim();
       state.licenseWebAppUrl = document.getElementById("license-webapp-input").value.trim();
       persistLocal();
-      updateLicenseBadge();
-      showToast("تم حفظ إعدادات المستخدم والترخيص");
+      updateDeviceAndEmailUI();
+      setDiag(`تم حفظ الإيميل (${state.licenseEmail || "—"}) ورابط Google Sheets محلياً.`);
+      showToast("تم حفظ إعدادات المستخدم والربط");
     }
 
     function addAccount(e) {
@@ -1644,7 +1862,7 @@
       state.accounts = [...DEFAULT_ACCOUNTS];
       persistLocal();
       renderAll();
-      verifyAndSync();
+      approveDeviceAndSync(true);
     }
 
     function exportCSV() {
