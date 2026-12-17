@@ -12,17 +12,50 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest"></script>
   <script>
-    tailwind.config = {
-      theme: { extend: { fontFamily: { sans: ['Cairo', 'sans-serif'] } } }
+    if (window.tailwind) {
+      tailwind.config = {
+        theme: { extend: { fontFamily: { sans: ['Cairo', 'sans-serif'] } } }
+      };
     }
   </script>
   <style>
-    body { font-family: 'Cairo', sans-serif; background-color: #f8fafc; color: #0f172a; }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { font-family: 'Cairo', Tahoma, Arial, sans-serif; background-color: #f8fafc; color: #0f172a; margin: 0; }
+    .hidden { display: none !important; }
     .tabular-nums { font-variant-numeric: tabular-nums; }
     .nav-active { background-color: #eef2ff; color: #4f46e5; font-weight: 800; }
     .mob-nav-active { color: #4f46e5; }
     .fade-in { animation: fadeIn 0.2s ease-out; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* تنسيق احتياطي يضمن جمالية البطاقات والأزرار حتى لو تعذّر تحميل Tailwind */
+    .grid { display: grid; gap: 1rem; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1024px) {
+      .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .lg\:col-span-7 { grid-column: span 7 / span 7; }
+      .lg\:col-span-5 { grid-column: span 5 / span 5; }
+    }
+    .flex { display: flex; }
+    .items-center { align-items: center; }
+    .justify-between { justify-content: space-between; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-3 { gap: 0.75rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .bg-white { background-color: #ffffff; }
+    .border { border: 1px solid #e2e8f0; }
+    button { cursor: pointer; font-family: inherit; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 0.75rem 1rem; border-bottom: 1px solid #f1f5f9; }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col lg:flex-row">
@@ -107,7 +140,10 @@
       <div id="payment-lock-banner" class="hidden bg-rose-50 border border-rose-200 rounded-2xl p-4 space-y-2">
         <div class="flex items-center justify-between gap-2">
           <div class="font-extrabold text-rose-900 text-sm" id="payment-lock-title">مطلوب تفعيل أو تجديد الاشتراك لهذا الجهاز / البريد الإلكتروني</div>
-          <button onclick="switchTab('accounts')" class="px-3 py-1.5 bg-rose-600 text-white text-xs font-bold rounded-lg">إعدادات الربط والدفع</button>
+          <div class="flex items-center gap-2">
+            <button onclick="resetPaymentLock()" class="px-3 py-1.5 bg-white text-rose-700 border border-rose-300 text-xs font-bold rounded-lg">تصفير القفل</button>
+            <button onclick="switchTab('accounts')" class="px-3 py-1.5 bg-rose-600 text-white text-xs font-bold rounded-lg">إعدادات الربط والدفع</button>
+          </div>
         </div>
         <p id="payment-lock-msg" class="text-xs text-rose-700"></p>
       </div>
@@ -318,6 +354,7 @@
           </div>
 
           <div class="flex flex-wrap gap-2 pt-1">
+            <button onclick="resetPaymentLock()" class="px-3 py-1.5 bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-bold rounded-lg">إعادة تهيئة العرض والترخيص</button>
             <button onclick="checkForNewBuild(true)" class="px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold rounded-lg">فحص تحديث index.html الآن</button>
             <button onclick="exportCSV()" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-lg">تصدير CSV</button>
             <button onclick="exportJSON()" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-lg">نسخة احتياطية JSON</button>
@@ -557,8 +594,7 @@
   </div>
 
   <script>
-    // غيّر هذا المعرّف في كل مرة ترفع فيها index.html ليحدّث التطبيق نفسه تلقائياً لدى المستخدمين
-    const APP_BUILD_ID = "2026-12-17-v8";
+    const APP_BUILD_ID = "2026-12-17-v8.1";
 
     const DEFAULT_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbxLayOjhp9qQyelqRjacSpT1f-21UUpQMUDazAxV7OYjOX3CLZzeks9jqsO9Yn8CaR6/exec";
     const STORAGE_KEYS = {
@@ -624,7 +660,16 @@
       return fallbackVal;
     }
 
-    // تحديث تلقائي عند اكتشاف نسخة جديدة من index.html على الخادم
+    function resetPaymentLock() {
+      state.paymentDueMsg = "";
+      state.deviceApproved = true;
+      localStorage.removeItem(STORAGE_KEYS.PAYMENT_DUE_MSG);
+      localStorage.removeItem("mali_v7_payment_msg");
+      persistLocal();
+      updateDeviceAndEmailUI();
+      showToast("تم تصفير حالة القفل بنجاح");
+    }
+
     async function checkForNewBuild(manual = false) {
       if (!navigator.onLine || isCheckingBuild) return;
       isCheckingBuild = true;
@@ -1226,7 +1271,9 @@
       renderPeople(engine.peopleMap);
       renderReminders();
       renderAccounts(engine.balances, engine.remainingCostDA);
-      lucide.createIcons();
+      if (window.lucide && typeof window.lucide.createIcons === "function") {
+        lucide.createIcons();
+      }
     }
 
     function populateSelectsAndDatalist() {
@@ -1282,7 +1329,7 @@
         : `<p class="text-center text-slate-400 py-6 text-xs">لا توجد أرصدة نشطة في محافظ/صناديق ${cur}</p>`;
       document.getElementById("liq-modal-total").innerHTML = `<span>الإجمالي (${cur})</span><span>${fmt(total)} ${cur}</span>`;
       document.getElementById("liquidity-modal").classList.remove("hidden");
-      lucide.createIcons();
+      if (window.lucide) lucide.createIcons();
     }
 
     function openAccountTransactionsModal(accName, cur) {
@@ -1324,7 +1371,7 @@
       document.getElementById("quick-fix-panel").classList.remove("hidden");
 
       document.getElementById("liquidity-modal").classList.remove("hidden");
-      lucide.createIcons();
+      if (window.lucide) lucide.createIcons();
     }
 
     function closeLiquidityModal() {
@@ -1584,7 +1631,7 @@
       });
       const titles = { dashboard: "الرئيسية", transactions: "المعاملات", people: "الأشخاص والديون", reminders: "التذكيرات", accounts: "الحسابات والربط" };
       document.getElementById("page-title").textContent = titles[tab];
-      lucide.createIcons();
+      if (window.lucide) lucide.createIcons();
     }
 
     function openModal() {
@@ -1597,7 +1644,7 @@
       document.getElementById("smart-clarify-box").classList.add("hidden");
       pendingClarificationTx = null;
       document.getElementById("tx-modal").classList.remove("hidden");
-      lucide.createIcons();
+      if (window.lucide) lucide.createIcons();
     }
 
     function openEditTransaction(id) {
@@ -1621,7 +1668,7 @@
       document.getElementById("smart-clarify-box").classList.add("hidden");
       pendingClarificationTx = null;
       document.getElementById("tx-modal").classList.remove("hidden");
-      lucide.createIcons();
+      if (window.lucide) lucide.createIcons();
     }
 
     function openSettleForPerson(name) {
@@ -1856,10 +1903,13 @@
       localStorage.removeItem(STORAGE_KEYS.REM);
       localStorage.removeItem(STORAGE_KEYS.PEOPLE);
       localStorage.removeItem(STORAGE_KEYS.ACC);
+      localStorage.removeItem(STORAGE_KEYS.PAYMENT_DUE_MSG);
+      localStorage.removeItem("mali_v7_payment_msg");
       state.transactions = [];
       state.reminders = [];
       state.peopleContacts = [];
       state.accounts = [...DEFAULT_ACCOUNTS];
+      state.paymentDueMsg = "";
       persistLocal();
       renderAll();
       approveDeviceAndSync(true);
