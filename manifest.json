@@ -1,0 +1,10 @@
+{
+  "name": "مالي - إدارة المعاملات المالية",
+  "short_name": "مالي",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#4f46e5",
+  "dir": "rtl",
+  "lang": "ar"
+}

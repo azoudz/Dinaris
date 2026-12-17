@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#4f46e5" />
   <title>مالي | إدارة المعاملات المالية الشخصية</title>
+  <link rel="manifest" href="manifest.json" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,7 +39,7 @@
       </div>
       <div>
         <h1 class="text-xl font-extrabold text-slate-900 leading-tight">مالي</h1>
-        <p class="text-[11px] text-slate-500">مرتبط بـ Google Sheets</p>
+        <p class="text-[11px] text-slate-500">محرك FIFO متعدد العملات</p>
       </div>
     </div>
 
@@ -121,33 +123,34 @@
           </button>
         </div>
 
+        <!-- Clickable Liquidity Cards -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <button type="button" onclick="openLiquidityBreakdown('DA')" class="text-right bg-white hover:border-emerald-400 rounded-2xl p-5 border border-slate-200 shadow-sm transition group">
             <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">السيولة (DA)</span>
-              <i data-lucide="banknote" class="w-5 h-5 text-emerald-600"></i>
+              <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">السيولة (DA) • اضغط للتفاصيل</span>
+              <i data-lucide="banknote" class="w-5 h-5 text-emerald-600 group-hover:scale-110 transition"></i>
             </div>
             <div id="dash-liq-da" class="text-2xl sm:text-3xl font-black text-slate-900 tabular-nums">0.00 <span class="text-sm font-bold text-slate-500">DA</span></div>
             <p class="text-xs text-slate-500 mt-1">مجموع محافظ وحسابات الدينار</p>
-          </div>
+          </button>
 
-          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <button type="button" onclick="openLiquidityBreakdown('EUR')" class="text-right bg-white hover:border-indigo-400 rounded-2xl p-5 border border-slate-200 shadow-sm transition group">
             <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-bold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-full">السيولة (EUR)</span>
-              <i data-lucide="euro" class="w-5 h-5 text-indigo-600"></i>
+              <span class="text-xs font-bold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-full">السيولة (EUR) • اضغط للتفاصيل</span>
+              <i data-lucide="euro" class="w-5 h-5 text-indigo-600 group-hover:scale-110 transition"></i>
             </div>
             <div id="dash-liq-eur" class="text-2xl sm:text-3xl font-black text-slate-900 tabular-nums">0.00 <span class="text-sm font-bold text-slate-500">EUR</span></div>
             <p class="text-xs text-slate-500 mt-1">مجموع محافظ اليورو</p>
-          </div>
+          </button>
 
-          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <button type="button" onclick="openLiquidityBreakdown('USD')" class="text-right bg-white hover:border-sky-400 rounded-2xl p-5 border border-slate-200 shadow-sm transition group">
             <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-bold text-sky-700 bg-sky-50 px-2.5 py-1 rounded-full">السيولة (USD)</span>
-              <i data-lucide="dollar-sign" class="w-5 h-5 text-sky-600"></i>
+              <span class="text-xs font-bold text-sky-700 bg-sky-50 px-2.5 py-1 rounded-full">السيولة (USD) • اضغط للتفاصيل</span>
+              <i data-lucide="dollar-sign" class="w-5 h-5 text-sky-600 group-hover:scale-110 transition"></i>
             </div>
             <div id="dash-liq-usd" class="text-2xl sm:text-3xl font-black text-slate-900 tabular-nums">0.00 <span class="text-sm font-bold text-slate-500">USD</span></div>
             <p class="text-xs text-slate-500 mt-1">مجموع محافظ الدولار</p>
-          </div>
+          </button>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
@@ -155,9 +158,9 @@
             <div class="flex items-center justify-between">
               <h3 class="text-base font-extrabold text-slate-800 flex items-center gap-2">
                 <i data-lucide="trending-up" class="w-5 h-5 text-indigo-600"></i>
-                فروق التحويل وأرباح أليكسبراس (محرك FIFO)
+                فروق التحويل وتكلفة أليكسبراس (DA → EUR → USD)
               </h3>
-              <span class="text-[11px] font-bold bg-indigo-50 text-indigo-700 px-2.5 py-1 rounded-full">تكلفة تاريخية DA</span>
+              <span class="text-[11px] font-bold bg-indigo-50 text-indigo-700 px-2.5 py-1 rounded-full">تتبع متسلسل FIFO</span>
             </div>
 
             <div class="grid grid-cols-2 gap-3">
@@ -166,17 +169,17 @@
                 <div id="dash-fx-gain" class="text-xl font-black mt-1 tabular-nums text-slate-900">0.00 <span class="text-xs font-bold">DA</span></div>
               </div>
               <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
-                <div class="text-xs text-slate-500 font-bold">تكلفة أليكسبراس / التجارة</div>
-                <div id="dash-trade-cost" class="text-xl font-black mt-1 tabular-nums text-slate-900">0.00 <span class="text-xs font-bold">DA</span></div>
+                <div class="text-xs text-slate-500 font-bold">تكلفة منتجات AliExpress بالدينار</div>
+                <div id="dash-trade-cost" class="text-xl font-black mt-1 tabular-nums text-indigo-700">0.00 <span class="text-xs font-bold">DA</span></div>
               </div>
             </div>
 
-            <div id="dash-fx-log" class="space-y-2 max-h-48 overflow-y-auto text-xs"></div>
+            <div id="dash-fx-log" class="space-y-2 max-h-52 overflow-y-auto text-xs"></div>
           </div>
 
           <div class="lg:col-span-5 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
             <div>
-              <h3 class="text-base font-extrabold text-slate-800 mb-3">أرصدة الحسابات النشطة</h3>
+              <h3 class="text-base font-extrabold text-slate-800 mb-3">أرصدة الحسابات وتكلفتها التاريخية</h3>
               <div id="dash-accounts-mini" class="grid grid-cols-2 gap-2.5 max-h-64 overflow-y-auto"></div>
             </div>
             <button onclick="openModal()" class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-sm flex items-center justify-center gap-2 transition active:scale-95">
@@ -312,7 +315,7 @@
         </div>
 
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-          <div class="p-4 border-b border-slate-100 font-extrabold text-slate-800">أرصدة جميع الحسابات (حسب العملة)</div>
+          <div class="p-4 border-b border-slate-100 font-extrabold text-slate-800">أرصدة جميع الحسابات وتكلفتها التاريخية بالدينار</div>
           <div class="overflow-x-auto">
             <table class="w-full text-sm text-right">
               <thead class="bg-slate-50 text-slate-600 font-bold border-b border-slate-200">
@@ -320,6 +323,7 @@
                   <th class="py-3 px-4">الحساب</th>
                   <th class="py-3 px-4">العملة</th>
                   <th class="py-3 px-4">الرصيد الصافي</th>
+                  <th class="py-3 px-4">التكلفة المتبقية (DA)</th>
                 </tr>
               </thead>
               <tbody id="accounts-table-rows" class="divide-y divide-slate-100"></tbody>
@@ -354,17 +358,18 @@
     </button>
   </nav>
 
-  <!-- ADD TRANSACTION MODAL -->
+  <!-- ADD / EDIT TRANSACTION MODAL -->
   <div id="tx-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl shadow-2xl max-h-[92vh] overflow-y-auto fade-in">
       <div class="sticky top-0 bg-white border-b border-slate-100 px-5 py-4 flex items-center justify-between z-10">
-        <h3 class="text-lg font-extrabold text-slate-900">معاملة مالية جديدة</h3>
+        <h3 id="tx-modal-title" class="text-lg font-extrabold text-slate-900">معاملة مالية جديدة</h3>
         <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
 
       <form id="tx-form" onsubmit="saveTransaction(event)" class="p-5 space-y-4">
+        <input type="hidden" id="tx-edit-id" value="" />
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">التاريخ</label>
@@ -444,6 +449,18 @@
     </div>
   </div>
 
+  <!-- LIQUIDITY BREAKDOWN MODAL -->
+  <div id="liquidity-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl p-5 space-y-4 fade-in">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 id="liq-modal-title" class="text-base font-extrabold text-slate-900">تفاصيل السيولة</h3>
+        <button onclick="closeLiquidityModal()" class="w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div id="liq-modal-list" class="space-y-2 max-h-72 overflow-y-auto text-sm"></div>
+      <div id="liq-modal-total" class="pt-3 border-t border-slate-100 flex items-center justify-between font-black text-slate-900 tabular-nums"></div>
+    </div>
+  </div>
+
   <!-- POSTPONE MODAL -->
   <div id="postpone-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-sm rounded-2xl shadow-2xl p-5 space-y-4 fade-in">
@@ -507,6 +524,8 @@
       webAppUrl: DEFAULT_WEBAPP_URL
     };
 
+    let lastEngineResult = null;
+
     function formatDateClean(val) {
       if (!val) return "";
       const s = String(val).trim();
@@ -517,6 +536,9 @@
     }
 
     function initApp() {
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("sw.js").catch(() => {});
+      }
       state.webAppUrl = localStorage.getItem(STORAGE_KEYS.URL) || DEFAULT_WEBAPP_URL;
       document.getElementById("webapp-url-input").value = state.webAppUrl;
       state.accounts = JSON.parse(localStorage.getItem(STORAGE_KEYS.ACC) || "null") || [...DEFAULT_ACCOUNTS];
@@ -547,6 +569,7 @@
       return Number(n || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     }
 
+    // محرك FIFO متسلسل عبر العملات (DA -> EUR -> USD -> AliExpress / أي حساب)
     function runMaliSmartEngine(transactions) {
       const balances = {};
       const fifoWallets = {};
@@ -631,17 +654,25 @@
               totalFxGainDA += fxGainDA;
             }
           } else {
+            // ينقل تكلفة DA المتراكمة عبر سلسلة التحويل (مثلاً DA -> EUR ثم EUR -> USD ثم USD -> منتجات AliExpress)
             newLotCostDA = sentCur === "DA" ? sentAmt : costTransferredDA;
           }
 
           wallet.push({ amount: recAmt, remaining: recAmt, costDA: newLotCostDA });
 
-          if (recAcc === "منتجات AliExpress" && newLotCostDA > 0) {
+          const isAliExpress =
+            recAcc.toLowerCase().includes("aliexpress") ||
+            recAcc.includes("أليكسبراس") ||
+            desc.toLowerCase().includes("aliexpress") ||
+            desc.includes("أليكسبراس");
+
+          if (isAliExpress && newLotCostDA > 0) {
             totalTradeCostDA += newLotCostDA;
           }
-          if (fxGainDA !== null || recAcc === "منتجات AliExpress" || sentAcc === "منتجات AliExpress" || (sentCur !== recCur && sentAmt > 0)) {
+
+          if (fxGainDA !== null || isAliExpress || sentCur !== recCur) {
             fxAndTradeLog.push({
-              date, desc, person, sentAmt, sentCur, sentAcc, recAmt, recCur, recAcc,
+              date, desc, person, sentAmt, sentCur, sentAcc, recAmt, recCur, recAcc, isAliExpress,
               costDA: Number((recCur === "DA" ? costTransferredDA : newLotCostDA).toFixed(2)),
               fxGainDA
             });
@@ -657,7 +688,7 @@
 
         return {
           ...tx,
-          ID: tx.ID || tx.id || "",
+          ID: String(tx.ID || tx.id || ""),
           Date: date,
           Type: type,
           Desc: desc,
@@ -673,7 +704,12 @@
         };
       });
 
-      return { balances, peopleMap, fxAndTradeLog, totalFxGainDA, totalTradeCostDA, enrichedTx };
+      const remainingCostDA = {};
+      for (const [k, lots] of Object.entries(fifoWallets)) {
+        remainingCostDA[k] = lots.reduce((sum, l) => sum + (l.costDA || 0), 0);
+      }
+
+      return { balances, remainingCostDA, peopleMap, fxAndTradeLog, totalFxGainDA, totalTradeCostDA, enrichedTx };
     }
 
     async function syncFromSheet() {
@@ -716,12 +752,13 @@
 
     function renderAll() {
       const engine = runMaliSmartEngine(state.transactions);
+      lastEngineResult = engine;
       populateSelectsAndDatalist();
       renderDashboard(engine);
       renderTransactions(engine.enrichedTx);
       renderPeople(engine.peopleMap);
       renderReminders();
-      renderAccounts(engine.balances);
+      renderAccounts(engine.balances, engine.remainingCostDA);
       lucide.createIcons();
     }
 
@@ -745,18 +782,52 @@
         .join("");
     }
 
-    function renderDashboard(engine) {
+    function getLiquidityByCurrency(cur, balances) {
       const liqAccs = state.accounts.filter(a => a.Category === "wallet" || a.Category === "cash");
-      let liqDA = 0, liqEUR = 0, liqUSD = 0;
+      const items = [];
+      let total = 0;
       liqAccs.forEach(acc => {
-        liqDA += engine.balances[`${acc.Name}|DA`] || 0;
-        liqEUR += engine.balances[`${acc.Name}|EUR`] || 0;
-        liqUSD += engine.balances[`${acc.Name}|USD`] || 0;
+        const val = balances[`${acc.Name}|${cur}`] || 0;
+        if (Math.abs(val) > 0.001) {
+          items.push({ name: acc.Name, category: acc.Category, balance: val });
+          total += val;
+        }
       });
+      return { total, items };
+    }
 
-      document.getElementById("dash-liq-da").innerHTML = `${fmt(liqDA)} <span class="text-sm font-bold text-slate-500">DA</span>`;
-      document.getElementById("dash-liq-eur").innerHTML = `${fmt(liqEUR)} <span class="text-sm font-bold text-slate-500">EUR</span>`;
-      document.getElementById("dash-liq-usd").innerHTML = `${fmt(liqUSD)} <span class="text-sm font-bold text-slate-500">USD</span>`;
+    function openLiquidityBreakdown(cur) {
+      if (!lastEngineResult) return;
+      const { total, items } = getLiquidityByCurrency(cur, lastEngineResult.balances);
+      document.getElementById("liq-modal-title").textContent = `تفاصيل السيولة بعملة ${cur}`;
+      document.getElementById("liq-modal-list").innerHTML = items.length
+        ? items.map(it => `
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between">
+              <div>
+                <div class="font-extrabold text-slate-900">${it.name}</div>
+                <div class="text-[11px] text-slate-400">${it.category === "cash" ? "صندوق نقدي" : "محفظة / حساب"}</div>
+              </div>
+              <div class="font-black tabular-nums ${it.balance < 0 ? "text-rose-600" : "text-emerald-700"}">${fmt(it.balance)} ${cur}</div>
+            </div>
+          `).join("")
+        : `<p class="text-center text-slate-400 py-6 text-xs">لا توجد أرصدة نشطة في محافظ/صناديق ${cur}</p>`;
+      document.getElementById("liq-modal-total").innerHTML = `<span>الإجمالي (${cur})</span><span>${fmt(total)} ${cur}</span>`;
+      document.getElementById("liquidity-modal").classList.remove("hidden");
+      lucide.createIcons();
+    }
+
+    function closeLiquidityModal() {
+      document.getElementById("liquidity-modal").classList.add("hidden");
+    }
+
+    function renderDashboard(engine) {
+      const da = getLiquidityByCurrency("DA", engine.balances);
+      const eur = getLiquidityByCurrency("EUR", engine.balances);
+      const usd = getLiquidityByCurrency("USD", engine.balances);
+
+      document.getElementById("dash-liq-da").innerHTML = `${fmt(da.total)} <span class="text-sm font-bold text-slate-500">DA</span>`;
+      document.getElementById("dash-liq-eur").innerHTML = `${fmt(eur.total)} <span class="text-sm font-bold text-slate-500">EUR</span>`;
+      document.getElementById("dash-liq-usd").innerHTML = `${fmt(usd.total)} <span class="text-sm font-bold text-slate-500">USD</span>`;
 
       const fxEl = document.getElementById("dash-fx-gain");
       fxEl.innerHTML = `${engine.totalFxGainDA >= 0 ? "+" : ""}${fmt(engine.totalFxGainDA)} <span class="text-xs font-bold">DA</span>`;
@@ -767,8 +838,8 @@
       if (engine.fxAndTradeLog.length === 0) {
         logEl.innerHTML = `<p class="text-slate-400 text-center py-6">لا توجد عمليات تحويل عملات أو أليكسبراس بعد.</p>`;
       } else {
-        logEl.innerHTML = engine.fxAndTradeLog.slice().reverse().slice(0, 8).map(item => `
-          <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between gap-2">
+        logEl.innerHTML = engine.fxAndTradeLog.slice().reverse().slice(0, 10).map(item => `
+          <div class="p-2.5 rounded-xl ${item.isAliExpress ? "bg-indigo-50/60 border border-indigo-100" : "bg-slate-50 border border-slate-100"} flex items-center justify-between gap-2">
             <div class="min-w-0">
               <div class="font-bold text-slate-800 truncate">${item.desc || item.recAcc} ${item.person ? `• <span class="text-indigo-600">${item.person}</span>` : ""}</div>
               <div class="text-[11px] text-slate-500">${item.sentAmt} ${item.sentCur} (${item.sentAcc}) ← ${item.recAmt} ${item.recCur} (${item.recAcc})</div>
@@ -785,10 +856,12 @@
       document.getElementById("dash-accounts-mini").innerHTML = balEntries.length
         ? balEntries.map(([k, v]) => {
             const [acc, cur] = k.split("|");
+            const costDA = engine.remainingCostDA[k] || 0;
             return `
               <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
                 <div class="text-[11px] font-bold text-slate-500 truncate">${acc}</div>
                 <div class="text-xs font-black mt-0.5 tabular-nums ${v < 0 ? "text-rose-600" : "text-slate-900"}">${fmt(v)} <span class="text-[10px] text-slate-400">${cur}</span></div>
+                ${cur !== "DA" && Math.abs(costDA) > 0.01 ? `<div class="text-[10px] text-indigo-600 font-bold tabular-nums">تكلفة: ${fmt(costDA)} DA</div>` : ""}
               </div>
             `;
           }).join("")
@@ -829,8 +902,9 @@
             ${fmt(t.costDA)} DA
             ${t.fxGainDA !== null ? `<div class="text-[11px] ${t.fxGainDA >= 0 ? "text-emerald-600" : "text-rose-600"}">فرق: ${t.fxGainDA >= 0 ? "+" : ""}${fmt(t.fxGainDA)}</div>` : ""}
           </td>
-          <td class="py-3 px-4 text-center">
-            <button onclick="deleteTransaction('${t.ID}')" class="p-1.5 text-slate-400 hover:text-rose-600 rounded-lg"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+          <td class="py-3 px-4 text-center whitespace-nowrap">
+            <button onclick="openEditTransaction('${t.ID}')" class="p-1.5 text-slate-400 hover:text-indigo-600 rounded-lg" title="تعديل"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+            <button onclick="deleteTransaction('${t.ID}')" class="p-1.5 text-slate-400 hover:text-rose-600 rounded-lg" title="حذف"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
           </td>
         </tr>
       `).join("");
@@ -849,8 +923,11 @@
             </div>
           </div>
           <div class="flex items-center justify-between pt-2 border-t border-slate-100 text-xs">
-            <span class="text-slate-500">${t.SentAcc} ← ${t.RecAcc}</span>
-            <button onclick="deleteTransaction('${t.ID}')" class="text-rose-600 font-bold text-xs">حذف</button>
+            <span class="text-slate-500">${t.SentAcc} ← ${t.RecAcc} • <strong class="text-slate-700">${fmt(t.costDA)} DA</strong></span>
+            <div class="flex items-center gap-3">
+              <button onclick="openEditTransaction('${t.ID}')" class="text-indigo-600 font-bold text-xs">تعديل</button>
+              <button onclick="deleteTransaction('${t.ID}')" class="text-rose-600 font-bold text-xs">حذف</button>
+            </div>
           </div>
         </div>
       `).join("");
@@ -919,15 +996,17 @@
       }).join("");
     }
 
-    function renderAccounts(balances) {
+    function renderAccounts(balances, remainingCostDA) {
       const entries = Object.entries(balances).sort((a, b) => a[0].localeCompare(b[0], "ar"));
       document.getElementById("accounts-table-rows").innerHTML = entries.map(([k, bal]) => {
         const [acc, cur] = k.split("|");
+        const costDA = remainingCostDA ? (remainingCostDA[k] || 0) : 0;
         return `
           <tr class="hover:bg-slate-50">
             <td class="py-3 px-4 font-bold text-slate-900">${acc}</td>
             <td class="py-3 px-4 text-xs font-bold">${cur}</td>
             <td class="py-3 px-4 font-extrabold tabular-nums ${bal < 0 ? "text-rose-600" : "text-slate-900"}">${fmt(bal)}</td>
+            <td class="py-3 px-4 font-bold tabular-nums text-indigo-700">${fmt(costDA)} DA</td>
           </tr>
         `;
       }).join("");
@@ -945,9 +1024,34 @@
     }
 
     function openModal() {
+      populateSelectsAndDatalist();
       document.getElementById("tx-form").reset();
+      document.getElementById("tx-edit-id").value = "";
+      document.getElementById("tx-modal-title").textContent = "معاملة مالية جديدة";
       document.getElementById("tx-date").value = new Date().toISOString().split("T")[0];
       document.getElementById("tx-repeat-days").value = 3;
+      document.getElementById("tx-modal").classList.remove("hidden");
+      lucide.createIcons();
+    }
+
+    function openEditTransaction(id) {
+      const tx = state.transactions.find(t => String(t.ID || t.id) === String(id));
+      if (!tx) return;
+      populateSelectsAndDatalist();
+      document.getElementById("tx-edit-id").value = String(tx.ID || tx.id);
+      document.getElementById("tx-modal-title").textContent = "تعديل المعاملة";
+      document.getElementById("tx-date").value = formatDateClean(tx.Date);
+      document.getElementById("tx-type").value = tx.Type || "تحويل";
+      document.getElementById("tx-sent-amt").value = tx.SentAmt ?? "";
+      document.getElementById("tx-sent-cur").value = tx.SentCur || "DA";
+      document.getElementById("tx-sent-acc").value = tx.SentAcc || "";
+      document.getElementById("tx-rec-amt").value = tx.RecAmt ?? "";
+      document.getElementById("tx-rec-cur").value = tx.RecCur || "DA";
+      document.getElementById("tx-rec-acc").value = tx.RecAcc || "";
+      document.getElementById("tx-person").value = tx.Person || "";
+      document.getElementById("tx-desc").value = tx.Desc || "";
+      document.getElementById("tx-due-date").value = formatDateClean(tx.DueDate);
+      document.getElementById("tx-repeat-days").value = tx.repeatDays || tx.RepeatDays || 3;
       document.getElementById("tx-modal").classList.remove("hidden");
       lucide.createIcons();
     }
@@ -969,8 +1073,10 @@
 
     async function saveTransaction(e) {
       e.preventDefault();
+      const editId = document.getElementById("tx-edit-id").value;
+      const isEdit = Boolean(editId);
       const tx = {
-        ID: "TX-" + Date.now(),
+        ID: isEdit ? editId : ("TX-" + Date.now()),
         Date: document.getElementById("tx-date").value,
         Type: document.getElementById("tx-type").value,
         Desc: document.getElementById("tx-desc").value.trim(),
@@ -986,8 +1092,14 @@
         repeatDays: parseInt(document.getElementById("tx-repeat-days").value, 10) || 3
       };
 
-      state.transactions.push(tx);
-      if (tx.DueDate && tx.Person) {
+      if (isEdit) {
+        const idx = state.transactions.findIndex(t => String(t.ID || t.id) === String(editId));
+        if (idx > -1) state.transactions[idx] = { ...state.transactions[idx], ...tx };
+      } else {
+        state.transactions.push(tx);
+      }
+
+      if (!isEdit && tx.DueDate && tx.Person) {
         const contact = state.peopleContacts.find(p => (p.Name || "").trim() === tx.Person) || {};
         state.reminders.push({
           ID: "REM-" + Date.now(),
@@ -1008,22 +1120,24 @@
       closeModal();
       renderAll();
       await postToSheet({
-        action: "ADD_TX",
+        action: isEdit ? "UPDATE_TX" : "ADD_TX",
+        id: tx.ID,
         data: {
-          date: tx.Date, type: tx.Type, desc: tx.Desc, person: tx.Person,
+          id: tx.ID, date: tx.Date, type: tx.Type, desc: tx.Desc, person: tx.Person,
           sentAmt: tx.SentAmt, sentCur: tx.SentCur, sentAcc: tx.SentAcc,
           recAmt: tx.RecAmt, recCur: tx.RecCur, recAcc: tx.RecAcc,
           fee: 0, dueDate: tx.DueDate, repeatDays: tx.repeatDays
         }
       });
-      showToast("تم حفظ المعاملة ومزامنتها");
+      showToast(isEdit ? "تم تحديث المعاملة وحفظها" : "تم حفظ المعاملة ومزامنتها");
     }
 
-    function deleteTransaction(id) {
-      state.transactions = state.transactions.filter(t => t.ID !== id);
+    async function deleteTransaction(id) {
+      state.transactions = state.transactions.filter(t => String(t.ID || t.id) !== String(id));
       persistLocal();
       renderAll();
-      showToast("تم الحذف محلياً");
+      await postToSheet({ action: "DELETE_TX", id });
+      showToast("تم حذف المعاملة");
     }
 
     function savePersonContact(e) {
