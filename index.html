@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#4f46e5" />
-  <title>مالي | نظام الحسابات والتقييم المالي الذكي</title>
+  <title>مالي | نظام الحسابات والمعاملات الذكي</title>
   <link rel="manifest" href="manifest.json" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -35,7 +35,7 @@
       </div>
       <div>
         <h1 class="text-xl font-extrabold text-slate-900 leading-tight">مالي</h1>
-        <p id="license-badge" class="text-[11px] font-bold text-emerald-600">محرك تقييم FIFO + ديون</p>
+        <p id="license-badge" class="text-[11px] font-bold text-emerald-600">ترخيص نشط • FIFO</p>
       </div>
     </div>
 
@@ -145,7 +145,7 @@
             <div class="flex items-center justify-between">
               <h3 class="text-base font-extrabold text-slate-800 flex items-center gap-2">
                 <i data-lucide="trending-up" class="w-5 h-5 text-indigo-600"></i>
-                فروق التحويل والتقييم بأثر رجعي (FIFO + الديون)
+                فروق التحويل وتكلفة المنتجات / التجارة (FIFO + الديون)
               </h3>
               <span class="text-[11px] font-bold bg-indigo-50 text-indigo-700 px-2.5 py-1 rounded-full">سلسلة التحويل DA</span>
             </div>
@@ -519,14 +519,14 @@
   <script>
     const DEFAULT_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbxLayOjhp9qQyelqRjacSpT1f-21UUpQMUDazAxV7OYjOX3CLZzeks9jqsO9Yn8CaR6/exec";
     const STORAGE_KEYS = {
-      TX: "mali_v4_tx",
-      ACC: "mali_v4_acc",
-      PEOPLE: "mali_v4_people",
-      REM: "mali_v4_rem",
-      URL: "mali_v4_url",
-      LIC_EMAIL: "mali_v4_lic_email",
-      LIC_URL: "mali_v4_lic_url",
-      LIC_VALID: "mali_v4_lic_valid"
+      TX: "mali_v5_tx",
+      ACC: "mali_v5_acc",
+      PEOPLE: "mali_v5_people",
+      REM: "mali_v5_rem",
+      URL: "mali_v5_url",
+      LIC_EMAIL: "mali_v5_lic_email",
+      LIC_URL: "mali_v5_lic_url",
+      LIC_VALID: "mali_v5_lic_valid"
     };
 
     const DEFAULT_ACCOUNTS = [
@@ -565,24 +565,35 @@
       return s;
     }
 
+    function readWithFallback(primaryKey, oldKeys, fallbackVal) {
+      const p = localStorage.getItem(primaryKey);
+      if (p !== null) return p;
+      for (const k of oldKeys) {
+        const v = localStorage.getItem(k);
+        if (v !== null) return v;
+      }
+      return fallbackVal;
+    }
+
     function initApp() {
       if ("serviceWorker" in navigator) {
         navigator.serviceWorker.register("sw.js").catch(() => {});
       }
-      state.webAppUrl = localStorage.getItem(STORAGE_KEYS.URL) || localStorage.getItem("mali_v3_url") || DEFAULT_WEBAPP_URL;
-      state.licenseEmail = localStorage.getItem(STORAGE_KEYS.LIC_EMAIL) || localStorage.getItem("mali_v3_lic_email") || "";
-      state.licenseWebAppUrl = localStorage.getItem(STORAGE_KEYS.LIC_URL) || localStorage.getItem("mali_v3_lic_url") || "";
-      state.licenseValid = (localStorage.getItem(STORAGE_KEYS.LIC_VALID) ?? localStorage.getItem("mali_v3_lic_valid") ?? "true") !== "false";
+      state.webAppUrl = readWithFallback(STORAGE_KEYS.URL, ["mali_v4_url", "mali_v3_url"], DEFAULT_WEBAPP_URL);
+      state.licenseEmail = readWithFallback(STORAGE_KEYS.LIC_EMAIL, ["mali_v4_lic_email", "mali_v3_lic_email"], "");
+      state.licenseWebAppUrl = readWithFallback(STORAGE_KEYS.LIC_URL, ["mali_v4_lic_url", "mali_v3_lic_url"], "");
+      const licValidRaw = readWithFallback(STORAGE_KEYS.LIC_VALID, ["mali_v4_lic_valid", "mali_v3_lic_valid"], "true");
+      state.licenseValid = licValidRaw !== "false";
 
       document.getElementById("webapp-url-input").value = state.webAppUrl;
       document.getElementById("user-license-email").value = state.licenseEmail;
       document.getElementById("license-webapp-input").value = state.licenseWebAppUrl;
       updateLicenseBadge();
 
-      const savedAcc = JSON.parse(localStorage.getItem(STORAGE_KEYS.ACC) || localStorage.getItem("mali_v3_acc") || localStorage.getItem("mali_v2_acc") || "null");
-      const savedTx = JSON.parse(localStorage.getItem(STORAGE_KEYS.TX) || localStorage.getItem("mali_v3_tx") || localStorage.getItem("mali_v2_tx") || "[]");
-      const savedPeople = JSON.parse(localStorage.getItem(STORAGE_KEYS.PEOPLE) || localStorage.getItem("mali_v3_people") || localStorage.getItem("mali_v2_people") || "[]");
-      const savedRem = JSON.parse(localStorage.getItem(STORAGE_KEYS.REM) || localStorage.getItem("mali_v3_rem") || localStorage.getItem("mali_v2_rem") || "[]");
+      const savedAcc = JSON.parse(readWithFallback(STORAGE_KEYS.ACC, ["mali_v4_acc", "mali_v3_acc", "mali_v2_acc"], "null"));
+      const savedTx = JSON.parse(readWithFallback(STORAGE_KEYS.TX, ["mali_v4_tx", "mali_v3_tx", "mali_v2_tx"], "[]"));
+      const savedPeople = JSON.parse(readWithFallback(STORAGE_KEYS.PEOPLE, ["mali_v4_people", "mali_v3_people", "mali_v2_people"], "[]"));
+      const savedRem = JSON.parse(readWithFallback(STORAGE_KEYS.REM, ["mali_v4_rem", "mali_v3_rem", "mali_v2_rem"], "[]"));
 
       state.accounts = Array.isArray(savedAcc) && savedAcc.length > 0 ? savedAcc : [...DEFAULT_ACCOUNTS];
       state.transactions = Array.isArray(savedTx) ? savedTx : [];
@@ -598,7 +609,7 @@
       const badge = document.getElementById("license-badge");
       if (!badge) return;
       if (state.licenseValid) {
-        badge.textContent = state.licenseEmail ? `مفعّل: ${state.licenseEmail}` : "محرك تقييم FIFO + ديون";
+        badge.textContent = state.licenseEmail ? `مفعّل: ${state.licenseEmail}` : "ترخيص نشط • FIFO";
         badge.className = "text-[11px] font-bold text-emerald-600 truncate";
       } else {
         badge.textContent = "الترخيص غير مفعّل";
@@ -629,11 +640,6 @@
       return Number(n || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     }
 
-    /**
-     * محرك التقييم المالي الجديد الخاص بالتطبيق:
-     * - يجمع بين FIFO عبر العملات والمنتجات/التجارة
-     * - يدعم الشراء بالدين/الأجل بتكلفة مبدئية معلقة ثم إعادة التقييم بأثر رجعي عند السداد بالدينار (DA)
-     */
     function runMaliValuationEngine(transactions) {
       const balances = {};
       const lots = [];
@@ -712,14 +718,12 @@
         ManualCostDA: Number(tx.CostDA ?? tx.costDA) || 0
       }));
 
-      // المرحلة 1: معالجة الحركات وتسجيل الدفعات، الديون، وسداد الديون بالدينار
       const rowMeta = normalized.map(tx => {
         const { SentAmt: sAmt, SentCur: sCur, SentAcc: sAcc, RecAmt: rAmt, RecCur: rCur, RecAcc: rAcc, Person: person, Desc: desc, Type: type } = tx;
         const isCreditPurchase = (sAmt === 0 && rAmt > 0 && rAcc && rCur !== "DA") ||
           (type === "اقتراض" && rAmt > 0 && rAcc);
 
         let costOutDA = 0;
-        let consumedLots = [];
 
         if (sAmt > 0 && sAcc) {
           addBal(sAcc, sCur, -sAmt);
@@ -737,7 +741,6 @@
               lot.remainingQty -= take;
               lot.initialQty = Math.max(lot.remainingQty, 1e-6);
               need -= take;
-              consumedLots.push({ lot, qty: take, partCost });
               if (lot.remainingQty <= 1e-6) wq.shift();
             }
             if (costOutDA === 0 && tx.ManualCostDA > 0) costOutDA = tx.ManualCostDA;
@@ -752,7 +755,6 @@
           }
         }
 
-        // سداد دين بالدينار إذا كان المرسل DA والمستلم عملة/صنف له دين قائم
         let settledDebtCostDA = 0;
         if (sCur === "DA" && sAmt > 0 && rAmt > 0 && rCur !== "DA") {
           const dq = getQueue(debtQueues, rAcc || "عام", rCur);
@@ -822,10 +824,9 @@
           }
         }
 
-        return { tx, costOutDA, settledDebtCostDA, createdLot, consumedLots };
+        return { tx, costOutDA, settledDebtCostDA, createdLot };
       });
 
-      // المرحلة 2: إعادة تقييم الديون التي تم سدادها بالدينار بأثر رجعي
       for (const lot of lots) {
         if (lot.isPendingDebtReval && lot.settledSlices.length > 0) {
           const settledSumDA = lot.settledSlices.reduce((s, sl) => s + sl.amountDA, 0);
@@ -840,7 +841,6 @@
         }
       }
 
-      // المرحلة 3: حساب فروق التحويل وتكلفة المنتجات/التجارة والتكلفة المتبقية لكل حساب
       const remainingCostDA = {};
       for (const [k, q] of Object.entries(walletQueues)) {
         remainingCostDA[k] = q.reduce((sum, l) => sum + (l.totalCostDA || 0), 0);
